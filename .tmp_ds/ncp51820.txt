@@ -1,0 +1,1416 @@
+                                                                                Share Feedback                                      DATA SHEET
+                                                                                Your Opinion Matters                       www.onsemi.com
+
+
+High Speed Half-Bridge
+Driver for GaN Power
+Switches
+                                                                                                 QFN15 4x4, 0.5P
+NCP51820                                                                                          CASE 485FN
+
+
+   The NCP51820 high−speed, gate driver is designed to meet the                             MARKING DIAGRAM
+stringent requirements of driving enhancement mode (e−mode), high
+electron mobility transistor (HEMT) and gate injection transistor                                         51820A
+(GIT), gallium nitrade (GaN) power switches in off−line, half−bridge                                      ALYW G
+power topologies. The NCP51820 offers short and matched                                                         G
+propagation delays with advanced level shift technology providing
+−3.5 V to +650 V (typical) common mode voltage range for the                          51820A           = Specific Device Code
+                                                                                      A                = Assembly Site
+high−side drive and −3.5 V to +3.5 V common mode voltage range for                    L                = Wafer Lot Number
+the low−side drive. In addition, the device provides stable dV/dt                     YW               = Assembly Start Week
+operation rated up to 200 V/ns for both driver output stages in high                  G                = Pb−Free Package
+speed switching applications.                                                     (Note: Microdot may be in either location)
+   To fully protect the gate of the GaN power transistor against
+excessive voltage stress, both drive stages employ a dedicated voltage                      PIN ASSIGNMENT
+regulator to accurately maintain the gate−source drive signal
+
+                                                                                             15 VBST                                14 VDD
+amplitude. The circuit actively regulates the driver’s bias rails and thus
+protects against potential gate−source over−voltage under various
+operating conditions.
+   The NCP51820 offers important protection functions such as                 VDDH      1                                                      13 EN
+independent under−voltage lockout (UVLO), monitoring VDD bias
+                                                                             HOSRC      2                                                      12 HIN
+voltage and VDDH and VDDL driver bias and thermal shutdown
+based on die junction temperature of the device. Programmable                                             NCP51820
+                                                                             HOSNK      3                                                      11 LIN
+                                                                                                          (Top View)
+dead−time control can be configured to prevent cross−conduction.
+                                                                                 SW     4                                                      10 SGND
+Features                                                                                                                                       9   DT
+• 650 V, Integrated High−Side and Low−Side Gate Drivers
+• Recommended for Soft Switching Applications
+                                                                                                        5
+
+
+                                                                                                                LOSRC 6   LOSNK 7
+                                                                                                                                    8
+
+• UVLO Protections for VDD High and Low−Side Drivers
+                                                                                                        VDDL                        PGND
+• Dual TTL Compatible Schmitt Trigger Inputs
+• Split Output Allows Independent Turn−ON/Turn−OFF Adjustment
+• Source Capability: 1 A; Sink Capability: 2 A                                         ORDERING INFORMATION
+• Separated HO and LO Driver Output Stages
+                                                                                   Device                      Package                       Shipping†
+• 1 ns Rise and Fall Times Optimized for GaN Devices
+                                                                             NCP51820AMNTWG                     QFN15                        4000 / Tape
+• SW and PGND: Negative Voltage Transient up to 3.5 V                                                          (Pb−Free)                       & Reel
+• 200 V/ns dV/dt Rating for all SW and PGND Referenced Circuitry             †For information on tape and reel specifications,
+• Maximum Propagation Delay of Less Than 50 ns                                including part orientation and tape sizes, please
+                                                                              refer to our Tape and Reel Packaging Specifications
+• Matched Propagation Delays to Less Than 5 ns                                Brochure, BRD8011/D.
+• User Programmable Dead−Time Control
+• Thermal Shutdown (TSD)
+Typical Applications
+• Driving GaN Power Transistors used in Soft Switching Full or
+  Half−Bridge, LLC, Active Clamp Flyback or Forward, Totem Pole
+  PFC and Synchronous Rectifier Topologies
+• Industrial Inverters and Motor Drives
+• AC to DC Converters
+
+© Semiconductor Components Industries, LLC, 2019                 1                                              Publication Order Number:
+March, 2022 − Rev. 6                                                                                                         NCP51820/D
+                                          NCP51820
+
+                     VIN                                                                                               VDD
+
+                                                       VBST                            VDD
+
+                                                         15                              14
+
+                                       VDDH                                                          EN
+                                               1                                                13
+                                                                                                                     PWM
+                                      HOSRC                                                          HIN              mC
+                                               2                                                12
+                                                                                                                      or
+                                      HOSNK                           NCP51820                       LIN             DSP
+                                               3                                                11
+                                                                      (Top View)
+                                          SW                                                         SGND
+                                               4                                                10
+       POWER
+       STAGE                                                                                         DT
+                                                                                                9
+
+                                                                5         6        7     8
+
+
+                                                              VDDL                     PGND
+                                                                       LOSRC   LOSNK
+
+
+
+
+                            Figure 1. Typical Application Schematic
+
+
+
+
+                                                                                            VDDH
+VBST                                                                                      REGULATOR                              VDDH
+
+
+                                                                                              VDDH
+                                                                                              UVLO                               HOSRC
+
+ VDD                                                                                                        DRIVER
+                                           HO                         S
+                   VDD                LEVEL SHIFTER                   R
+                                                                               Q                                                 HOSNK
+                  UVLO
+                 8.5V/8V
+                (ON/OFF)
+                                                                                                                                 SW
+
+  EN          SCHMITT
+           TRIGGER INPUT
+                                                                        VDDL
+ HIN       SHOOT THOUGH                                              REGULATOR                                                   VDDL
+            PREVENTION
+ LIN
+                CYCLE−By−                                              VDDL
+               CYCLE EDGE                                              UVLO                                                      LOSRC
+
+                                                                                                            DRIVER
+  DT           TRIGGERED
+               SHUTDOWN
+                                           LO
+             DEAD−TIME                LEVEL SHIFTER
+                                                                       DELAY                                                     LOSNK
+           MODE CONTROL
+
+SGND                                                                                                                             PGND
+
+
+
+
+                               Figure 2. Internal Block Diagram
+
+
+
+
+                                      www.onsemi.com                                                                   Share Feedback
+                                                   2                                                                   Your Opinion Matters
+                                                   NCP51820
+
+PIN CONNECTIONS
+
+
+                                          VBST                               VDD
+
+
+                                          15                                 14
+
+
+                         VDDH     1                                                 13     EN
+
+
+                        HOSRC     2                                                 12     HIN
+
+                                                          NCP51820
+                        HOSNK      3                                                11     LIN
+                                                          (Top View)
+
+                          SW      4                                                 10     SGND
+
+
+                                                                                     9     DT
+
+
+                                                   5         6       7       8
+
+
+
+                                                   VDDL
+                                                             LOSRC   LOSNK   PGND
+
+
+                         Figure 3. Pin Assignments – 15 Lead QFN (Top View)
+
+
+
+PIN DESCRIPTION
+ Pin No.      Name                                                           Description
+   1          VDDH        High−side driver positive bias voltage output
+   2         HOSRC        High−side driver sourcing output
+   3         HOSNK        High−side driver sinking output
+   4              SW      Switch−node / high−side driver return
+   5          VDDL        Low−side driver positive bias voltage output
+   6         LOSRC        Low−side driver sourcing output
+   7         LOSNK        Low−side driver sinking output
+   8          PGND        Power ground / low−side driver return
+   9              DT      Dead time adjustment / mode select
+   10         SGND        Logic / signal ground
+   11             LIN     Logic input for low−side gate driver output
+   12         HIN         Logic input for high−side gate driver output
+   13             EN      Logic input for disabling the driver (low power mode)
+   14         VDD         Bias voltage for high current driver
+   15         VBST        Bootstrap positive bias voltage
+
+
+
+
+                                                 www.onsemi.com                                   Share Feedback
+                                                             3                                    Your Opinion Matters
+                                                               NCP51820
+
+ ABSOLUTE MAXIMUM RATINGS (All voltages are referenced to SGND pin unless otherwise noted)
+   Symbol                                           Rating                                           Min               Max           Unit
+     VDD       Low−side and logic−fixed supply voltage (PGND = SGND)                                 −0.3               20             V
+    VDDL       Low−side supply voltage VDDL (internally regulated; output only, do not               −0.3               5.5            V
+               connect to external voltage source, referenced to PGND)
+
+    VSW        High−side common mode voltage range (SW)                                              −3.5              650             V
+    VDDH       High−side floating supply voltage VDDH (internally regulated; output only,            −0.3               5.5            V
+               do not connect to external voltage source; referenced to SW)
+
+ VBST_SGND     High−side floating supply voltage VBST                                                −0.3              670             V
+  VBST_SW      High−side floating supply voltage VBST (referenced to SW)                             −0.3               20             V
+  VHOSRC,      High−side floating driver sourcing/sinking output voltage (referenced to SW)          −0.3           VDDH+0.3           V
+  VHOSNK
+
+   VPGND       PGND voltage                                                                          −3.5               3.5            V
+  VLOSRC,      Low−side driver sourcing/sinking output voltage (referenced to PGND)                  −0.3           VDDL+0.3           V
+  VLOSNK
+
+     VIN       Logic input voltage (HIN, LIN, and EN)                                                −0.3            VDD+0.3           V
+     VDT       Dead−time control voltage (DT)                                                        −0.3            VDD+0.3           V
+  dVSW/dt      Allowable offset voltage slew rate                                                      −               200           V/ns
+     TJ        Operating Junction Temperature                                                          −               150            °C
+    TSTG       Storage Temperature Range                                                              −55              150            °C
+               Electrostatic Discharge Capability       Human Body Model (Note 3)                      −                 1            kV
+                                                        Charged Device Model (Note 3)                  −                 1            kV
+Stresses exceeding those listed in the Maximum Ratings table may damage the device. If any of these limits are exceeded, device functionality
+should not be assumed, damage may occur and reliability may be affected.
+1. Refer to ELECTRICAL CHARACTERISTICS, RECOMMENDED OPERATING RANGES and/or APPLICATION INFORMATION for Safe
+   Operating parameters.
+2. VDD – PGND voltage must not exceed 20 V
+3. This device series incorporates ESD protection and is tested by the following methods:
+   ESD Human Body Model tested per ANSI/ESDA/JEDEC JS−001−2012
+   ESD Charged Device Model tested per JESD22−C101.
+4. This device contains latch−up protection and exceeds 100 mA per JEDEC Standard JESD78 Class I.
+
+
+THERMAL CHARACTERISTICS
+   Symbol                                                     Rating                                                    Value        Unit
+     qJA       Thermal Characteristics,                                                                IS0P              245         °C/W
+               QFN15 4x4 (Note 5)
+               Thermal Resistance Junction−Ambient (Note 6)                                            IS2P              188
+
+     PD        Power Dissipation (Note 6)                                                              IS0P              0.51         W
+               QFN15 4x4 (Note 5)
+                                                                                                       IS2P             0.665
+5. Refer to ELECTRICAL CHARACTERISTICS, RECOMMENDED OPERATING RANGES and/or APPLICATION INFORMATION for Safe
+   Operating parameters.
+6. JEDEC standard: JESD51−2, JESD51−3. Mounted on 76.2×114.3×1.6 mm PCB (FR−4 glass epoxy material).
+   IS0P: one single layer with zero power planes
+   IS2P: one single layer with two power planes
+
+
+
+
+                                                             www.onsemi.com                                           Share Feedback
+                                                                       4                                              Your Opinion Matters
+                                                                NCP51820
+
+RECOMMENDED OPERATING CONDITIONS (All voltages are referenced to SGND pin unless otherwise noted)
+      Symbol                                           Rating                                     Min               Max          Unit
+        VDD            Low−side and logic−fixed supply voltage                                     9                 17           V
+    VSW−SGND           SW−SGND maximum dc offset voltage (High−Side driver)                        −                580           V
+        VBST           High−side floating supply voltage VBST                                      −               VSW+17         V
+  VHOSRC, VHOSNK       High−side floating driver sourcing/sinking output voltage                   −                VDDH          V
+  VLOSRC, VLOSNK       Low−side driver sourcing/sinking output voltage                             −                VDDL          V
+        VIN            Logic input voltage (HIN, LIN, and EN)                                      −                 17           V
+   PGND−SGND           PGND−SGND maximum dc offset voltage (Low−Side driver)                      −3.0              3.0           V
+Functional operation above the stresses listed in the Recommended Operating Ranges is not implied. Extended exposure to stresses beyond
+the Recommended Operating Ranges limits may affect device reliability.
+
+
+ ELECTRICAL CHARACTERISTICS (VBIAS (VDD, VBST) = 15 V, DT = SGND = PGND and CLOAD = 330 pF for typical values
+ TJ = 25°C, for min/max values TJ = −40°C to +125°C, unless otherwise specified.) The VIN and IIN parameters are referenced to SGND.
+ The VO and IO parameters are referenced to VSW and PGND and are applicable to the respective outputs HOSRC, HOSNK, LOSRC,
+ and LOSNK.
+
+    Symbol                     Parameter                        Test Conditions and Description    Min      Typ           Max    Unit
+POWER SUPPLY SECTION (VDD)
+     IQDD         Quiescent VDD supply current              VLIN = VHIN = 0 V, EN = 0 V             −       100           150    mA
+     IPDD         Operating VDD supply current              fLIN = 500 kHz, average value           −        1.5          2.5    mA
+    VDDUV+        VDD UVLO positive going threshold         VDD = Sweep                            8.0       8.5          9.0     V
+    VDDUV−        VDD UVLO negative going threshold         VDD = Sweep                            7.5       8.0          8.5     V
+    VDDHYS        VDD UVLO Hysteresis                       VDD = Sweep                             −        0.5           −      V
+   tUVDDFLT       VDD UVLO Filter Delay Time (Note 7)                                               −        5.3           −     ms
+BOOTSTRAPPED POWER SUPPLY SECTION
+      ILK         Offset supply leakage current             VBST = VSW = 600 V                      −         −           10     mA
+     IQBST        Quiescent VBST supply current             VLIN = VHIN = 0 V, EN = 5 V             −        35           100    mA
+     IPBST        Operating VBST supply current             fHIN = 500 kHz, average value           −        1.5          2.5    mA
+   VBSTUV+        VBST UVLO positive going threshold        VDD = 12 V                             6.0       6.5          7.0     V
+   VBSTUV−        VBST UVLO negative going threshold        VDD = 12 V                             5.5       6.0          6.5     V
+     VHYST        VBST UVLO Hysteresis                      VDD = 12 V                              −        0.5           −      V
+GATE DRIVER POWER SUPPLY SECTION
+     VDDH         VDDH−VSW regulated voltage                0 mA < IO < 10 mA                     4.94      5.20          5.46    V
+     VDDL         VDDL−PGND regulated voltage                                                     4.94      5.20          5.46    V
+INPUT LOGIC SECTION (HIN, LIN and EN)
+     VINH         High Level Input Voltage Threshold                                                −         −           2.5     V
+      VINL        Low Level Input Voltage Threshold                                                1.2        −            −      V
+    VIN_HYS       Input Logic Voltage Hysteresis                                                    −        0.5           −      V
+      IIN+        High Level Logic Input Bias Current       VHIN = VLIN = 5 V                       9        15           21     mA
+      IIN−        Low Level Logic Input Bias Current        VHIN = VLIN = 0 V                       −         −           2.2    mA
+      RIN         Input Pull−down Resistance                VHIN = VLIN = 5 V                       −       333            −     kW
+DEAD−TIME SECTION
+    VDT,MIN       Minimum Dead−Time Control Voltage         RDT = 30 kW                           0.45      0.60          0.75    V
+    tDT,MIN                                                                                        22        30           38     ns
+
+
+
+
+                                                          www.onsemi.com                                           Share Feedback
+                                                                      5                                            Your Opinion Matters
+                                                               NCP51820
+
+ ELECTRICAL CHARACTERISTICS (VBIAS (VDD, VBST) = 15 V, DT = SGND = PGND and CLOAD = 330 pF for typical values
+ TJ = 25°C, for min/max values TJ = −40°C to +125°C, unless otherwise specified.) The VIN and IIN parameters are referenced to SGND.
+ The VO and IO parameters are referenced to VSW and PGND and are applicable to the respective outputs HOSRC, HOSNK, LOSRC,
+ and LOSNK. (continued)
+
+    Symbol                      Parameter                     Test Conditions and Description          Min       Typ        Max      Unit
+DEAD−TIME SECTION
+    VDT,MAX        Maximum Dead−Time Control Voltage          RDT = 200 kW                             3.1       4.0        4.8        V
+    tDT,MAX                                                                                            160       200        240       ns
+      DtDT         Dead−Time mismatch between                 RDT = 30 kW                               −         −          5        ns
+                   LO → HO and HO → LO
+                                                              RDT = 200 kW                              −         −         10        ns
+     VDT,0         Dead−Time Disable Threshold                Cross conduction prevention active      0.35       0.40       0.45       V
+    VDT,OLE        High− & Low−Side Overlap Enable            Cross conduction prevention              5.5       6.0        6.5        V
+                   Threshold                                  disabled
+
+PROTECTION SECTION
+ VUVTH_VDDX+       UVLO Threshold on VDDH and VDDL                                                    4.15       4.40       4.70       V
+                   positive going threshold
+
+ VUVTH_VDDX−       UVLO Threshold on VDDH and VDDL                                                     4.0       4.2        4.5        V
+                   negative going threshold
+
+      TSD          Thermal Shutdown (Note 7)                                                           150        −          −        °C
+      hys          Hysteresis of Thermal Shutdown                                                       −         50         −        °C
+                   (Note 7)
+
+GATE DRIVE OUTPUT SECTION
+      VOH          High−level output voltage,                 IOSRC = 10 mA                             −         10        40        mV
+                   VVDDH−VHOSRC or VVDDL−VLOSRC
+
+      VOL          Low−level output voltage,                  IOSNK = 10 mA                             −         5         20        mV
+                   VHOSNK−VSW or VLOSNK –PGND
+
+     IOSRC         Peak source current (Note 7)               CLOAD = 200 pF, Rgate = 1 W              0.9       1.0         −         A
+     IOSNK         Peak sink current (Note 7)                 CLOAD = 200 pF, Rgate = 1 W              1.8       2.0         −         A
+Product parametric performance is indicated in the Electrical Characteristics for the listed test conditions, unless otherwise noted. Product
+performance may not be indicated by the Electrical Characteristics if operated under different conditions.
+7. Guaranteed by design, is not tested in production.
+
+
+ DYNAMIC ELECTRICAL CHARACTERISTICS (VBIAS (VDD, VBST)=15 V, DT=SGND=PGND and CLOAD=330 pF, for typical
+ values TA=25°C, for min/max values TA=−40°C to +125°C, unless otherwise specified.) (Notes 9)
+
+  Symbol                   Parameter                               Test Conditions                     Min       Typ        Max      Unit
+    IQDD       Quiescent VDD supply current            VLIN = VHIN = 0 V, EN = 0 V                      −        100        150       mA
+  tPDLON       LOSRC turn−on propagation delay         LIN rising to LOSRC rising (50% to 10%)          −         25        50        ns
+               time
+
+  tPDLOFF      LOSNK turn−off propagation delay       LIN falling to LOSNK falling (50% to 90%)         −         25        50        ns
+               time
+
+  tPDHON       HOSRC turn−on propagation delay        HIN rising to HOSRC rising (50% to 10%)           −         25        50        ns
+               time                                   SW = PGND
+  tPDHOFF      HOSNK turn−off propagation delay       HIN falling to HOSNK falling (50% to 90%)         −         25        50        ns
+               time                                   SW = PGND
+    tRL        LOSRC turn−on rising time                                                                −         2          4        ns
+     tFL       LOSNK turn−off falling time                                                              −        1.5        3.0       ns
+    tRH        HOSRC turn−on rising time               SW = PGND                                        −         2          4        ns
+    tFH        HOSNK turn−off falling time                                                              −        1.5        3.0       ns
+
+
+
+
+                                                           www.onsemi.com                                               Share Feedback
+                                                                     6                                                  Your Opinion Matters
+                                                               NCP51820
+
+ DYNAMIC ELECTRICAL CHARACTERISTICS (VBIAS (VDD, VBST)=15 V, DT=SGND=PGND and CLOAD=330 pF, for typical
+ values TA=25°C, for min/max values TA=−40°C to +125°C, unless otherwise specified.) (Notes 9) (continued)
+
+  Symbol                   Parameter                                Test Conditions                    Min       Typ       Max       Unit
+   DtDEL       Propagation Delay match                HIN to HO and LIN to LO, SW = PGND                −         −         5         ns
+    tPW        Minimum input pulse width                                                                −         −         10        ns
+Product parametric performance is indicated in the Electrical Characteristics for the listed test conditions, unless otherwise noted. Product
+performance may not be indicated by the Electrical Characteristics if operated under different conditions.
+8. This parameter, although guaranteed by design, is not tested in production.
+9. Performance guaranteed over the indicated operating temperature range by design and/or characterization tested at TJ = TA = 25°C.
+
+TIMING DIAGRAM
+  Shown in Figure 4 are the timing waveform definitions matching the specified dynamic electrical characteristics specified
+in the gate drive output section.
+
+
+
+                                        50%
+
+
+                                 HIN
+                                (LIN)
+                                         90%
+
+
+
+                                         10%
+                                  HO
+                                 (LO)
+                                                    tPDHON tRH                    tPDHOFF tFH
+                                                   (tPDLON) (tRL)                (tPDLOFF) (tFL)
+
+                                              Figure 4. Input to Output Timing Diagram
+
+
+
+
+                                                           www.onsemi.com                                              Share Feedback
+                                                                     7                                                 Your Opinion Matters
+                                                                           NCP51820
+
+                   14                                                                                     60
+
+                   12                                                                                     50
+                                              CLOAD = 0 pF
+                                                                                                                                          CLOAD = 330 pF
+                   10                         CLOAD = 100 pF
+                                                                                                          40                              CLOAD = 1 nF
+
+
+IPDD [mA]                                                                                  IPDD [mA]
+                    8
+                                                                                                          30
+                    6
+                                                                                                          20
+                    4
+                                                                                                          10
+                    2
+
+                    0                                                                                      0
+                     10                100              1000               10000                            10                100                 1000              10000
+                                         FHIN = FLIN [kHz]                                                                          FHIN = FLIN [kHz]
+
+                    Figure 5. Operating VDD Supply Current (IPDD) vs.                                    Figure 6. Operating VDD Supply Current (IPDD) vs.
+                     Frequency (VDD = 12 V, SW = PGND, EN = VDD,                                          Frequency (VDD = 12 V, SW = PGND, EN = VDD,
+                                Both Outputs Switching)                                                              Both Outputs Switching)
+
+
+
+
+                   140                                                                                   4.0
+
+                   125                                                                                   3.0
+
+                   110                                                                                   3.0
+
+
+
+IQDD, IQBST [mA]
+                                                                                        IDD, IBST [mA]
+                   95                                                                                    2.5
+
+                   80                                       IQDD, EN = 0 V                               2.0
+                                                            IQBST, EN = 5 V
+                   65                                                                                    1.5
+                                                                                                         1.0              LIN = 100 kHz        HIN = 100 kHz
+                   50                                                                                                     LIN = 500 kHz        HIN = 500 kHz
+                   35                                                                                    0.5              LIN = 1 MHz          HIN = 1 MHz
+
+                   20                                                                                    0.0
+                     −40     −20   0     20    40     60       80    100      120                          −40     −20    0     20      40     60        80   100   120
+                                         Temperature [°C]                                                                        Temperature [°C]
+                         Figure 7. Quiescent Current (IQDD, IQBST) vs.                                         Figure 8. Operating Current (IPDD, IPBST) vs.
+                                        Temperature                                                                           Temperature
+
+
+
+
+                                                                       www.onsemi.com                                                               Share Feedback
+                                                                                    8                                                               Your Opinion Matters
+                                                                                               NCP51820
+
+                                        10.0                                                                                              5.22
+                                         9.5                                                                                              5.21
+                                         9.0                                                                                              5.20
+
+
+
+      VDDUVLO [V]
+                                         8.5                                                                                              5.19
+                                         8.0                                                                VDDH [V]                      5.18
+                                         7.5                                                                                              5.17
+                                                                                        VDDUV+                                                                                   VDDH, 0 mA
+                                         7.0                                                                                              5.16
+                                                                                        VDDUV−                                                                                   VDDH, 10 mA
+                                         6.5                                                                                              5.15
+                                         6.0                                                                                              5.14
+                                           −40     −20   0     20    40    60      80    100     120                                         −40   −20   0    20    40     60      80      100     120
+                                                                Temperature [°C]                                                                              Temperature [°C]
+
+                                               Figure 9. VDD UVLO (VDDUVLO+, VDDUVLO−) vs.                                                 Figure 10. VDDH (VDDH) Regulated Output Voltage
+                                                               Temperature                                                                                 vs. Temperature
+
+
+
+
+                                        5.22                                                                                              2.2
+                                        5.21                                                                                              2.1
+
+
+
+
+                                                                                                           Input Logic Threshold [V]
+                                                                                                                                          2.0
+                                        5.20
+                                                                                                                                          1.9
+                                        5.19                                                                                              1.8
+VDDL [V]                                5.18                                                                                              1.7                                             VINH
+                                        5.17                                                                                              1.6                                             VINL
+                                                                                VDDH, 0 mA                                                1.5
+                                        5.16
+                                                                                VDDH, 10 mA                                               1.4
+                                        5.15                                                                                              1.3
+                                        5.14                                                                                              1.2
+                                           −40     −20   0    20     40    60      80    100     120                                        −40    −20    0    20    40    60       80     100     120
+                                                               Temperature [°C]                                                                               Temperature [°C]
+
+                                        Figure 11. VDDL (VDDL) Regulated Output Voltage                                                   Figure 12. Input Logic (HIN, LIN, EN) Threshold vs.
+                                                        vs. Temperature                                                                                      Temperature
+
+
+
+
+Input Logic Pull−down Resistance [kW]
+                                        400                                                                                                22
+
+
+
+
+                                                                                                              LO Propagation Delay [ns]
+                                        375                                                                                                20
+
+                                        350                                                                                                18
+
+                                        325                                                                                                16                                            tPDLON
+                                                                                                                                                                                         tPDLOFF
+                                        300                                                                                                14
+
+                                        275                                                                                                12
+
+                                        250                                                                                                10
+                                          −40      −20   0    20     40    60      80    100     120                                        −40    −20   0    20    40     60      80      100     120
+                                                              Temperature [°C]                                                                                Temperature [°C]
+                                         Figure 13. Input Logic (HIN, LIN, EN) Pull−down                                                     Figure 14. LIN to LOSRC Propagation Delay vs.
+                                                   Resistance vs. Temperature                                                                                  Temperature
+
+
+
+
+                                                                                          www.onsemi.com                                                                         Share Feedback
+                                                                                                       9                                                                         Your Opinion Matters
+                                                                                       NCP51820
+
+                               22                                                                                                  3.0
+
+
+
+
+HO Propagation Delay [ns]                                                                             LO Rise and Fall Time [ns]
+                               20
+                                                                                                                                   2.5
+                               18
+
+                               16                                             tPDHON                                               2.0
+                                                                              tPDHOFF
+                               14
+                                                                                                                                   1.5
+                               12                                                                                                                                                     tRL
+                                                                                                                                                                                      tFL
+                               10                                                                                                  1.0
+                                    −40   −20   0   20     40    60      80      100     120                                         −40     −20   0    20    40     60      80     100     120
+                                                                                                                                                        Temperature [°C]
+                                                    Temperature [°C]
+                               Figure 15. HIN to HOSRC Propagation Delay vs.                                  Figure 16. LOSRC Rise Time and LOSNK Fall Time vs.
+                                                 Temperature                                                                     Temperature
+
+
+
+
+                               3.0                                                                                                 4.5
+
+
+
+
+  HO Rise and Fall Time [ns]
+                                                                                                                                   4.4
+
+
+
+                                                                                                     VDDDLUVLO [V]
+                               2.5
+
+                                                                                                                                   4.3
+                               2.0
+                                                                                                                                   4.2
+
+                               1.5                                                                                                                                         VUVTH_VDDL+
+                                                                                                                                   4.1
+                                                                                   tRH                                                                                     VUVTH_VDDL−
+                                                                                   tFH
+                               1.0                                                                                                 4.0
+                                  −40     −20   0   20    40     60      80      100     120                                         −40     −20   0    20    40    60       80     100     120
+                                                    Temperature [°C]                                                                                    Temperature [°C]
+
+                     Figure 17. HOSRC Rise Time and HOSNK Fall Time                                                                        Figure 18. VDDL UVLO vs. Temperature
+                                    vs. Temperature
+
+
+
+
+                               4.5                                                                                                 6.0
+                                                                                                                                   5.5
+                               4.4
+                                                                                                                                   5.0
+
+
+
+
+  VDDDHUVLO [V]
+                                                                                                                                   4.5
+
+                                                                                                    ILK [mA]
+                               4.3
+                                                                                                                                   4.0
+                               4.2                                                                                                 3.5
+                                                                       VUVTH_VDDH+
+                                                                       VUVTH_VDDH−                                                 3.0
+                               4.1
+                                                                                                                                   2.5
+                               4.0                                                                                                 2.0
+                                 −40      −20   0   20    40     60      80     100      120                                         −40     −20   0    20    40     60       80    100     120
+                                                    Temperature [°C]                                                                                    Temperature [°C]
+
+                                     Figure 19. VDDH UVLO vs. Temperature                                                                Figure 20. VBST Leakage Current (ILK) vs.
+                                                                                                                                                       Temperature
+
+
+
+
+                                                                                  www.onsemi.com                                                                           Share Feedback
+                                                                                               10                                                                          Your Opinion Matters
+                                                                                              NCP51820
+
+             1.2                                                                                                   2.5
+                                                                                                                   2.0
+             1.0                                                                                                   1.5
+                                                                                tDEL_SRC                           1.0
+             0.8                                                                tDEL_SNK
+
+DtDEL [ns]                                                                                            DtDT [ns]
+                                                                                                                   0.5
+             0.6                                                                                                   0.0
+                                                                                                                  −0.5
+             0.4
+                                                                                                                  −1.0
+                                                                                                                  −1.5                                                                             Delta, tDT (RDT = 30 kW)
+             0.2
+                                                                                                                  −2.0                                                                             Delta, tDT (RDT = 200 kW)
+             0.0                                                                                                  −2.5
+               −40   −20   0    20                              40      60     80       100    120                       −40   −20    0       20                                                   40    60       80    100    120
+                                Temperature [°C]                                                                                             Temperature [°C]
+
+             Figure 21. Propagation Delay Matching (HIN to HO,                                                         Figure 22. Dead−time Mismatch vs. Temperature
+                         LIN to LO) vs. Temperature
+
+
+
+
+                                                                                                                                                   Minimum Dead−time Control Voltage [V]
+                                                                35                                                                          0.70
+                                                                34                                                                          0.69
+
+
+
+
+                                       Minimum Dead−time [ns]
+                                                                33                                                                          0.68
+                                                                32                                                                          0.67
+                                                                31                                                                          0.66
+                                                                30                                                                          0.65
+                                                                29                                                                          0.64
+                                                                28                                                                          0.63
+                                                                                                                  tDT, MIN; HO−LO
+                                                                27                                                tDT, MIN; LO−HO           0.62
+                                                                26                                                VDT, MIN                  0.61
+                                                                25                                                                          0.60
+                                                                 −40    −20     0        20     40           60          80    100    120
+                                                                                        Temperature [°C]
+
+                                         Figure 23. Minimum Dead−time (RDT = 30 kW) vs. Temperature
+
+
+
+
+                                                                                                                                                           Maximum Dead−time Control Voltage [V]
+                                                                216                                                                          4.4
+                                                                214                                                                          4.3
+
+
+
+
+                                  Maximum Dead−time [ns]
+                                                                212                                                                          4.2
+                                                                210                                                                          4.1
+                                                                208                                                                          4.0
+                                                                206                                                                          3.9
+                                                                204                                                    tDT, MIN; HO−LO       3.8
+                                                                                                                       tDT, MIN; LO−HO
+                                                                202                                                    VDT, MIN              3.7
+                                                                200                                                                          3.6
+                                                                  −40    −20        0     20     40               60      80    100   120
+                                                                                         Temperature [°C]
+
+                                  Figure 24. Maximum Dead−time (RDT = 200 kW) vs. Temperature
+
+
+
+
+                                                                                         www.onsemi.com                                                                                                       Share Feedback
+                                                                                                     11                                                                                                       Your Opinion Matters
+                                                            NCP51820
+
+APPLICATIONS INFORMATION
+  The NCP51820 can be quickly configured by following the steps outlined in this section. The component references made
+throughout this section refer to the schematic diagram and reference designations shown in Figure 25.
+
+                                                 CVBST                         DBST         RHBST
+                               VIN                                                                                                            VDD
+
+                                                                    VBST
+                                                                                                                                       CVDD
+                                                                                                     VDD              REN
+
+                                                                      15                               14
+                                                 CVDDH
+                                                         VDDH                                                          EN
+                                                                1                                               13
+                                        RHOSRC                                                                                       CENBYP    PWM
+                                                     HOSRC                                                             HIN                      mC
+                              QH                                2                                               12
+                                                                                                                                                or
+                                        RHOSNK       HOSNK                         NCP51820                            LIN                     DSP
+                                                                3                                               11
+                                                                                   (Top View)
+                                                          SW                                                           SGND
+                                                                4                                               10
+                  POWER                                                                                                     CDTBYP
+                  STAGE                                                                                                DT
+                                                                                                                  9
+                                                                                                                              RDT
+                                                                              5        6        7      8
+
+
+                                                                            VDDL                     PGND
+                                                                                    LOSRC    LOSNK
+
+                                        RLOSRC                      CVDDL
+
+                              QL
+                                        RLOSNK
+
+
+
+
+          Figure 25. Application Schematic, Half−Bridge Example (Kelvin Gate Return Connections Shown)
+
+DETAILED PIN FUNCTIONALITY                                                 bootstrap capacitor will take longer to fully charge as also
+                                                                           determined by the on−time of the low−side GaN. Typically
+Bias Supply Voltage (VDD)                                                  a higher value of CVBST helps with better noise immunity
+  A dc voltage applied to VDD provides bias for the digital                and internal regulator stability. Neglecting the effects of
+inputs, internal logic functions, high−side floating bootstrap             parasitic inductance, the minimum value bootstrap capacitor
+(VBST) bias supplying the internal high−side regulator                     can be approximated as:
+(VDDH) as well as providing bias directly to the internal
+                                                                                                             QG
+low−side regulator (VDDL). Because the GaN FETs receive                                     C BST +
+                                                                                                            DV BST                                           (eq. 1)
+source current locally through the dedicated internal
+regulators, a single VDD bypass capacitor, CVDD, is all                    Where:
+that’s required, connected directly between the VDD and                     QG    = total gate charge required by GaN
+SGND pins. The CVDD capacitor should be a ceramic bypass                    DVBST = VDD − VPP − NxVF > 6 V
+capacitor > 100 nF, located as close as possible to the VDD                 N     = number of series diodes connected
+and SGND pins to properly filter out all glitches while                     VPP   = allowable VBST droop voltage
+switching. Under voltage lockout (UVLO) is important for                             (typically less than 10% of VDD)
+protecting the GaN FETs and power stage. The NCP51820                       VF    = DBST forward voltage drop
+includes UVLO thresholds of VDDUV+ > 8.5 V, ON and
+VDDUV− < 8 V, OFF, making it well suited for +12 V bias                      Choose a low ESR and ESL ceramic capacitor with a
+rails.                                                                     voltage rating of twice the applied voltage (2 x DVBST).
+High−Side Bootstrap Voltage (VBST)                                         Once the bootstrap capacitor is selected, the peak charging
+  Three components make up the high side bootstrap                         current can be determined by knowing the frequency and
+voltage bias serving as the input to the VDDH regulator. The               duty cycle of the low−side gate drive.
+bootstrap current limiting resistor and diode, RBST and                                                               dV               DV BST         F SW
+                                                                                            I PK + C BST                 + C BST
+DBST, series connected between the VDD and VBST pins                                                                  dt                      D MAX          (eq. 2)
+and the bootstrap capacitor, CVBST, connected directly
+Switch node between VBST and (SW) pins. The VBST                           Where:
+voltage is input to an internal LDO which produces the                      DMAX = Max duty cycle of low−side gate drive
+VDDH voltage. A large value for CVBST means the                             FSW = Switching frequency
+
+
+
+
+                                                         www.onsemi.com                                                                        Share Feedback
+                                                                    12                                                                         Your Opinion Matters
+                                                         NCP51820
+
+   The bootstrap diode, DBST, needs to have a voltage rating         Low−Side Linear Regulator (VDDL)
+greater than VIN, should be high−speed (low reverse                     The NCP51820 includes an internal linear regulator
+recovery), should be low current and should have very low            dedicated to providing a tightly regulated, 5.2 V gate drive
+junction capacitance. Diode junction capacitance, CJ, can            amplitude signal to the low−side GaN FET. The VDDL
+become more problematic due to the high dV/dt that can               regulator is fed directly from VDD, providing the most
+appear across the GaN VDS. Symptoms of high dV/dt                    direct interface to the low−side GaN FET. This assures the
+switching can be mitigated by using a Kelvin source return           lowest possible parasitic capacitance, required for meeting
+to SW, as shown in Figure 25. Another method to reduce CJ            high−speed switching requirements of GaN. The VDDL
+is to use 2 or more diodes in series such that the sum of the        regulator is referenced between VDDL and the power
+total voltage ratings from each diode is greater than VIN.           ground (PGND) pins and is capable of operating from
+Each of the individual CJ’s add reciprocally to reduce the           common mode voltage range between −3.5 V to +3.5 V.
+total junction capacitance. The additional number of diode           Source current for the low−side GaN FET is provided from
+forward voltage drops must also be accounted for when                the charge stored in the CVDDL connected between VDDL
+calculating CBST.                                                    and PGND. The value of the CVDDL capacitor is a function
+   The purpose of the bootstrap resistor, RBST, is to limit          of the gate charge requirement of the low−side GaN FET.
+peak CBST charging current, IPK, especially during startup.          CVDDL should be chosen such that CVDD > 10*CVDDL, ie
+A small resistor may not limit the peak current enough,              if CVDD cap 1 mF, CVDDL should be less than 100 nF. The
+resulting in excessive ringing which can cause jitter in the         VDDL regulator also includes dedicated UVLO thresholds
+high−side gate drive and/or EMI problems. A large resistor           of VUVTH_VDDL+ > 4.5 V, ON and VUVTH_VDDL− < 4.3 V,
+will dissipate more power and create a longer RC time                OFF.
+constant causing a longer start−up time. A bootstrap resistor
+                                                                     Signal Ground (SGND) and Power Ground (PGND)
+in the range of 1 W < RBST < 10 W is usually sufficient.
+                                                                        SGND is the GND for all internal control logic and digital
+High−Side Linear Regulator (VDDH)                                    inputs. Internally, the SGND and PGND pins are isolated
+   The NCP51820 includes an internal linear regulator                from each other.
+dedicated to providing a tightly regulated, 5.2 V gate drive            PGND serves as the low−side, gate drive, return
+amplitude signal to the high−side GaN FET. The VDDH                  reference. As shown in Figure 2, the low−side level shifter,
+regulator appears after the bootstrap, providing the most            drive logic, PMOS sink and VDDL regulator are referenced
+direct interface to the high−side GaN FET. This assures the          to PGND. For GaN FETs that include a source Kelvin return,
+lowest possible parasitic capacitance, required for meeting          a direct connection should be made from PGND to the GaN
+high−speed switching requirements of GaN. The VDDH                   FET Kelvin return. CVDDL should then be referenced to the
+regulator is referenced between VDDH and the SW pins and             PGND but separate from the power stage ground as shown
+can float between a common mode voltage range of −3.5 V              in Figure 25. For GaN FETs that do not include a dedicated
+up to 650 V. Source current for the high−side GaN FET is             source Kelvin pin, best practice PCB layout techniques
+provided from the charge stored in CVDDH connected                   should be used to isolate the gate drive return current from
+between VDDH and SW. The value of the CVDDH capacitor                the power stage, ground return current. Please refer to
+is a function of the gate charge requirement of the GaN FET.         document AND9932, for NCP51820 and high−speed GaN,
+CVDDH should be chosen such that CVBST > 10*CVDDH, ie                PCB layout tips.
+If CVBST is 1 mF, CVDDH should be less than 100 nF. The                 For half−bridge power topologies or any applications
+VDDH regulator also includes dedicated UVLO thresholds               using a current sense transformer, SGND and PGND must
+of VUVTH_VDDH+ > 4.5 V, ON and VUVTH_VDDH− < 4.3 V,                  be connected together on the PCB. In such applications, it is
+OFF.                                                                 recommended to connect the SGND and PGND pins
+                                                                     together with a short, low−impedance trace on the PCB as
+Switch Node (SW)                                                     close to the NCP51820 as possible. Directly beneath the
+   The SW pin serves as the high−side, gate drive, return            NCP51820 is an ideal way to make the SGND to PGND
+reference. As shown in Figure 2, the high−side level shifter,        connection.
+drive logic, PMOS sink and VDDH regulator are referenced                For low−power applications, such as the active−clamp
+to SW. For GaN FETs that include a source Kelvin return, a           flyback or forward shown in Figure 26, a current sensing
+direct connection should be made from SW to the GaN FET              resistor, RCS, located in the low−side GaN FET source leg
+Kelvin return. CVDDH and CBST should then be referenced              is commonly used. In such applications, the NCP51820
+to the SW pin but separate from the power stage switch node          PGND and SGND pins must not be connected on the PCB
+as shown in Figure 25. For GaN FETs that do not include a            because RCS would essentially be shorted through this
+dedicated source Kelvin pin, best practice PCB layout                connection. The NCP51820 low−side drive circuit is able to
+techniques should be used to isolate the gate drive return           withstand −3.5 V to +3.5 V of common mode voltage. Since
+current from the power stage, switch node current. Please            most current sense voltage signals are less than 1 V, the
+refer to document AND9932, for NCP51820 and                          low−side drive stage can easily “float” above the voltage,
+high−speed GaN, PCB layout tips.
+
+
+                                                      www.onsemi.com                                         Share Feedback
+                                                                13                                           Your Opinion Matters
+                                                                   NCP51820
+
+VRCS, generated by the current sense. For the active clamp                         gate−source terminals. A low impedance current sense
+example in Figure 26, the entire low−side gate drive, shown                        resistor is recommended. Please refer to document
+in the shaded box, is floating above VRCS. This is important                       AND9932, for NCP51820 and high−speed GaN, PCB
+because it ensures no loss of gate drive amplitude so the full                     layout tips.
+5.2 V, VDDL voltage appears at the low−side GaN FET
+
+                                                            CVBST                     DBST          RHBST
+                                   VIN                                                                                                       VDD
+
+                                                                           VBST
+                                                                                                                                      CVDD
+                                                                                                            VDD         REN
+
+                                                                             15                               14
+                                         CCL
+                                                        CVDDH
+                                                                VDDH                                                    EN
+                                                                       1                                           13
+                                               RHOSRC                                                                               CENBYP
+                    POWER                                  HOSRC                                                        HIN                   PWM
+                               QH                                      2                                           12
+                    STAGE                                                                                                                      mC
+                                               RHOSNK      HOSNK                          NCP51820                      LIN                    or
+                                                                       3                                           11
+                                                                                          (Top View)                                          DSP
+                                                                 SW                                                     SGND
+                                                                       4                                           10
+                                                                                                                          CDTBYP
+                                                                                                                        DT
+                                                                                                                   9
+                                                                                                                              RDT
+                                                                                     5         6       7      8
+
+
+                                                                                   VDDL
+                                                                                            LOSRC   LOSNK   PGND
+
+                                                                           CVDDL
+                                               RLOSRC
+                               QL
+                                               RLOSNK
+
+
+
+
+                                         RCS
+                            VRCS
+
+
+
+               Figure 26. Application Schematic, Active Clamp, Low−Side, Floating Gate Drive Example
+
+Input (HIN, LIN)                                                                   Enable (EN)
+   Both independent PWM inputs are Schmitt trigger,                                   Enable (EN) is internally pulled low to SGND so the
+Transistor−Transistor Logic (TTL) compatible and are                               driver is always defaulted to a disabled output status. Similar
+internally pulled low to SGND such that each corresponding                         to HIN and LIN, EN is a Schmitt trigger TTL compatible
+driver input is defaulted to the inactive (disabled) state. The                    input. Pulling the EN pin above 2.5 V maximum, enables the
+TTL input thresholds provide buffer and logic level                                outputs, placing the NCP51820 into an active ready state.
+translation functions capable of operating from a variety of                       Due to the nature of high−speed switching associated with
+PWM signals up to VDD of the NCP51820. TTL levels                                  GaN power stages, and for improved noise immunity, it is
+permit the inputs to be driven from a range of input logic                         recommended to connect the EN pin to VDD through a 1 kW
+signal levels for which a voltage greater than 2.5 V                               (or less) pull−up resistor. For applications where the EN pin
+maximum is considered logic high. Both input thresholds                            is actively controlled, the EN pin can be driven direct but
+meet industry−standard, TTL−logic defined thresholds and                           should be bypassed with a 10 nF decoupling capacitor. As
+are therefore independent of VDD voltage. A typical                                shown in Figure 27, if EN is pulled low during normal
+hysteresis voltage of 0.5 V is specified for each driver input.                    operation, the driver outputs are immediately disabled, even
+For optimal high−speed switching performance, the driving                          terminating an active HIN or LIN pulse mid –cycle during
+signal for the TTL inputs should have fast rising and falling                      the on−time. When EN is toggled high, during normal
+edges with a slew rate of 6 V/ms or faster, so a rise time from                    operation, a cycle−by−cycle, edge−triggered logic function
+0 to 3.3 V should be 550 ns or less.                                               is employed to prevent shortened, erroneous control pulses
+                                                                                   from being processed by the output. This behavior is
+                                                                                   highlighted in Figure 27, where EN transitions high at the
+                                                                                   same time the HIN (or LIN) input pulse is high. In this way,
+                                                                                   the NCP51820 is intelligent by waiting until the next rising
+                                                                                   edge to process the full input signal to the output driver
+                                                                                   stage.
+
+
+
+                                                                www.onsemi.com                                                                     Share Feedback
+                                                                           14                                                                      Your Opinion Matters
+                                                           NCP51820
+
+         HIN
+        (LIN)
+
+          HO
+         (LO)
+
+
+         EN
+                                                                External Shutdown
+
+                                       Figure 27. Timing Chart of Enable Function
+
+Dead−Time Control (DT)                                                MODE B:
+  Accurately ensuring some minimal amount of dead−time                  Connect a 25 kW < RDT < 200 kW Resistor from DT to
+between the high−side and low−side gate drive output                  SGND; Dead−time is programmable by a single resistor
+signals is critical for safe, reliable optimized operation of         connected between the DT and SGND pins. The amount of
+any high−speed, half−bridge power stage. The DT should be             desired dead−time can be programmed via the dead−time
+bypassed with a 100 nF (CDTBYP) ceramic capacitor placed              resistor, RDT, between the range of 25 kW < RDT < 200 kW
+closest to the pin and directly between DT and SGND. If               to obtain an equivalent dead−time, proportional to RDT, in
+used, the RDT resistor should then be placed directly in              the range of 25 ns < tDT < 200 ns. If either edge between HIN
+parallel with CDTBYP. The NCP51820 offers four unique                 and LIN result in a dead−time less than the amount set by
+mode settings to utilize dead−time in such a way to be fully          RDT, the set DT value shall be dominant. If either edge
+compatible with any control algorithm.                                between HIN and LIN result in a dead−time greater than the
+MODE A:                                                               amount set by RDT, the controller dead−time shall be
+  Connect DT to SGND; When the DT pin voltage, VDT, is                dominant. The control voltage range, VDT, for RDT is 0.5 V
+less than 0.5 V typical (RDT = 0 W), the DT programmability           < VDT < 4 V. DT programmability is summarized and shown
+is disabled and fixed dead−time, anti−cross−conduction                graphically in Figure 29.
+protection is enabled. If HIN and LIN are overlapping by X            MODE C:
+ns, then X ns of dead−time is automatically inserted.                   Connect a 249 kW Resistor from DT to SGND; Connect a
+Conversely, if HIN and LIN have greater than 0 ns of                  249 kW resistor between DT and SGND to program the
+dead−time, then the dead−time is not modified by the                  maximum dead−time value of 200 ns. The control voltage
+NCP51820 and is passed through to the output stage as                 range, VDT, for assuring tDT = 200 ns is 4 V < VDT < 5 V. DT
+defined by the controller. This type of dead−time control is          programmability is summarized and shown graphically in
+preferred when the controller will be making the necessary            Figure 29.
+dead−time adjustments but needs to rely on the NCP51820
+                                                                      MODE D:
+dead−time control function for anti−cross−conduction
+                                                                         Connect DT to VDD; When the DT pin voltage, VDT, is
+protection.
+                                                                      greater than 6 V (pulled up to VDD through 10 kW resistor),
+ HIN                                                                  anti−cross−conduction protection is disabled, allowing the
+                                                                      output signals to overlap. This operating mode is suitable for
+                50%                       50%                         applications where it is desired to have both driver output
+ LIN
+                                                                      stages switching simultaneously. If choosing this operating
+                                                                      mode while driving a half−bridge power stage, extreme
+                                                                      caution should be taken, as cross conduction can potentially
+                        50%                   50%
+                                                                      damage power components if not accounted for. This type
+ LO                                                                   of dead−time control is preferred when the controller will be
+                  DT                          DT                      making extremely accurate dead−time adjustments and can
+ HO
+                                                                      respond to the potential of over−current faults on a
+                  50%                                50%
+                                                                      cycle−by−cycle basis. DT programmability is summarized
+                                                                      and shown graphically in Figure 29.
+       Figure 28. Internal Dead−Time Definitions
+
+
+
+
+                                                      www.onsemi.com                                           Share Feedback
+                                                                 15                                            Your Opinion Matters
+                                                           NCP51820
+
+       V DT [V]                                                                                                       t DT [ns]
+                    No dead−time
+                    Mode A: VDT < 0.5 V
+             6
+                    tDT = SGND = 0 V                                      Output ENABLED
+                    Cross−conduction prevention active                    MODE D: 6 V < VDT < VDD (pull−up)
+                                                                          tDT = 0 ns
+                                                                          Cross−conduction prevention disabled
+             5
+                         Dead−time Control Range
+                         Mode B: 0.5 V < VDT < 4 V
+                         tDT = RDT x 1 ns/kW
+                         Cross−conduction prevention active
+             4                                                                                                        200
+                                                                Maximum dead−time
+                                                                MODE C: 4 V<VDT<5 V
+                                                                tDT=200 ns
+                                                                Cross−conduction prevention on
+             3                                                                                                        150
+
+
+
+
+             2                                                                                                        100
+
+
+
+
+             1                                                                                                         50
+
+
+
+
+             0                                                                                                        0
+                    25   50         100         150         200         250        300
+                                                          RDT [kW]
+                                      Figure 29. Dead−Time Control, tDT, VDT vs RDT
+
+High−Side Output (HOSRC and HOSNK)                                   QG of the low−side GaN FET. The turn−on (LOSRC) and
+   The NCP51820 high−side drive stage is level shifted from          turn−off (LOSNK) functions each have dedicated pins. This
+HIN and SGND and referenced to SW and can withstand a                allows a single resistor between each pin and the low−side
+common mode voltage range from −3.5 V to +650 V.                     GaN FET gate to independently control gate ringing as well
+HOSRC and HOSNK outputs are driven by a pure MOS,                    as fine tuning dVDS/dt turn−on and turn−off transitions
+low−impedance totem pole output stage to ensure tightly              present on the GaN drain−source voltage. The driver
+regulated, low stray capacitance, full VDDH switching. The           provides the high peak currents necessary for high−speed
+output slew rate is determined primarily by VDDH and the             switching, even at the Miller plateau voltage. The outputs of
+QG of the high−side GaN FET. The turn−on (HOSRC) and                 the NCP51820 are rated to 1 A peak current source
+turn−off (HOSNK) functions each have dedicated pins. This            (LOSRC) and 2 A sink (LOSNK). The high−side and
+allows a single resistor between each pin and the high−side          low−side drive stage can be thought of as two independent
+GaN FET gate to independently control gate ringing as well           floating driver channels. Both driver output channels are
+as fine tuning dVDS/dt turn−on and turn−off transitions              perfectly suited for driving the latest generation HEMT GIT
+present on the GaN drain−source voltage. The driver                  GaN FETs which require constant current into the internal
+provides the high peak currents necessary for high−speed             gate clamp or HEMT GaN FETs which are strictly
+switching, even at the Miller plateau voltage. The outputs of        unclamped, voltage controlled devices requiring tightly
+the NCP51820 are rated to 1 A peak current source                    regulated gate drive signals.
+(HOSRC) and 2 A sink (HOSNK).
+                                                                     INPUT TO OUTPUT PROTECTION FUNCTIONS
+Low−Side Output (LOSRC and LOSNK)                                      Figure 30 graphically summarizes the input to output
+  The NCP51820 low−side drive stage is level shifted from            protection functions for the following three cases:
+LIN and SGND and referenced to PGND and can withstand
+                                                                     Case A:
+a common mode voltage range from −3.5 V to +3.5 V.
+                                                                        External shutdown due to EN pulled low. Outputs are
+LOSRC and LOSNK outputs are driven by a pure MOS,
+                                                                     immediately terminated when EN is pulled low. The second
+low−impedance totem pole output stage to ensure tightly
+                                                                     rising edge of either HIN or LIN is processed to the output
+regulated, low stray capacitance, full VDDL switching. The
+                                                                     when EN is pulled high.
+output slew rate is determined primarily by VDDL and the
+
+
+
+                                                         www.onsemi.com                                          Share Feedback
+                                                                16                                               Your Opinion Matters
+                                                           NCP51820
+
+Case B:                                                                 Case C:
+   UVLO protection event during shutdown and start−up.                     Anti−cross−conduction, shoot−through protection. As
+Crossing the UVLO ON and OFF thresholds has the same                    described in the DT section MODE A, when the DT pin is
+effect as EN, where outputs are immediately terminated                  connected SGND, any amount of HIN to LIN overlap is
+when UVLO OFF is reached. The second rising edge of                     translated to HO to LO dead−time.
+either HIN or LIN is processed to the output when UVLO
+ON is reached.
+
+                             A                             B                                       C
+
+    HIN
+
+
+
+    LIN
+
+
+     EN
+
+
+                       Shutdown
+
+
+    VDD                                   VDDUVL                       Cycle−by−Cycle        Shoot−Through
+                       Cycle−by−Cycle                                    Shutdown              Prevention
+                         Shutdown
+                                                    UVLO
+
+     HO
+                    Disregard                  Disregard
+
+     LO
+
+                                                                                                 DT DT
+                                      Figure 30. Protection Functions, Timing Diagram
+
+PCB LAYOUT                                                                   5. Move the NCP51820 and associated components
+   When beginning a PCB design using GaN FETs, the best                         close to the GaN FET source and sink resistors.
+layout procedure is one that is priority−driven as listed                    6. If possible, arrange the GaN FETs in a “staggered”
+below. Each of these “summary” comments are highlighted                         pattern with the goal of maintaining the HO and LO
+in more detail with clarifying diagrams in document                             gate drive lengths as closely matched as possible. To
+AND9932, NCP51820 and high−speed GaN, PCB layout                                avoid high current and high dV/dt through vias, it is
+tips.                                                                           preferred that both GaN FETs be located on the same
+      1. Multi−layer PCB designs with proper use of                             side of the PCB as the NCP51820.
+         ground/return planes as described in this document                  7. The HO and LO gate drives should be considered as
+         are a must. High frequency, high voltage, high dV/dt                   two independent gate drive circuits that are
+         and high di/dt all warrant the need for a multi−layer,                 electrically isolated from each other. HO and LO will
+         PCB design approach. Inexpensive, single−layer,                        therefore each require dedicated copper land return
+         PCB designs do not allow for proper routing or                         planes on layer 2 directly beneath layer 1 gate drive
+         design of ground planes necessary to realize the full                  routing.
+         benefits of a GaN based power stage.                             Proper routing of the power loop, switch−node, gate drive
+      2. Begin by placing the most noise sensitive                      loops and use of planes are critical for a successful GaN PCB
+         components near the NCP51820 first. VDD, VDDH,                 design. For the gate drives, proper routing and noise
+         VDDL, EN and DT bypass capacitors as well as the               isolation will help reduce additional parasitic loop
+         VBST capacitor, resistor and diode should be placed            inductance, noise injection, ringing, gate oscillations and
+         as close to their respective pins as possible.                 inadvertent turn−on. The goal is to design a high frequency,
+      3. Place the DT resistor directly next to CDTBYP and the          power PCB that is thoughtful with regard to proper
+         DT and SGND pins.                                              grounding while maintaining controlled current flow
+      4. Place the HO and LO, source and sink gate drive                through direct pathway connections with minimal loop
+         resistors as close to the GaN FETs as possible.                distances.
+
+
+
+
+                                                       www.onsemi.com                                           Share Feedback
+                                                                  17                                            Your Opinion Matters
+                                                             NCP51820
+
+COMPONENT PLACEMENT AND ROUTING
+  The diagram shown in Figure 31 highlights the critical                use of dedicated ground and return planes, Kelvin source
+component placement around the NCP51820 and the                         connections and direct gate drive routing are discussed in
+interface to the HS and LS GaN FETs. The strategic                      detail in document AND9932, NCP51820 and high−speed
+placement of critical components around the NCP51820,                   GaN, PCB layout tips.
+
+                            HS GATE RETURN PLANE
+                     (ISOLATED FROM SWITCH NODE)              VBST CAPACITOR
+
+
+   HS SOURCE                                                                                                  SGND PLANE
+     AND SINK
+                                                                                                              VBST DIODE
+        GATE
+   RESISTORS
+                                                                                                              VBST
+                                                                                                              RESISTOR
+                                                                                                              VDD
+                                                                                                              CAPACITORS
+       VBULK                                                                                                  VDDH BYPASS
+                                                                                                              CAPACITOR
+                                                                                                              NCP51820
+
+            HS GaN FET                                                                                        DT RESISTOR
+       POWER
+       SWITCH                               LS GaN FET                                                        VDDL BYPASS
+        NODE                                                                                                  CAPACITOR
+
+                                                                                                              LS SOURCE AND SINK
+                                                                                                              GATE RESISTORS
+
+
+                                                                                                              LS GATE RETURN
+                                                                                                              PLANE (ISOLATED
+                                                                                                              FROM POWER PGND)
+       POWER PGND
+
+
+                                        Figure 31. NCP51820 Component Placement
+
+THERMAL GUIDELINES                                                        Dynamic Predrive / Shoot−through Current: Power loss
+   High−speed, gate drivers used to switch GaN FETs at high             resulting from internal current consumption under dynamic
+frequencies can dissipate significant amounts of power. It is           operating conditions can be obtained using the “IPDD vs.
+important to determine the driver power dissipation and the             Frequency” graphs in Figure 5 and Figure 6 to determine the
+resulting junction temperature in the application to ensure             current, IPDD flowing from VDD under actual operating
+the IC is operating within acceptable temperature limits.               conditions.
+   The total power dissipation in a gate driver is the sum of                  P DYNAMIC + I PDD   V DD
+                                                                                                                               (eq. 5)
+two components, PGATE and PDYNAMIC:
+       P TOTAL + 2     P GATE ) P DYNAMIC                                 Once the power dissipated in the driver is determined, the
+                                                         (eq. 3)        driver junction temperature rise with respect to the PCB can
+  Gate Driving Loss: The most significant power loss                    be evaluated using the thermal equation, given below:
+results from supplying gate current (charge per unit time) to                  T J + (P TOTAL   q JA) ) T B
+                                                                                                                               (eq. 6)
+switch the GaN FETs on and off at the switching frequency.
+The power dissipation that results from driving a GaN FET               Where:
+with a specified gate−source voltage, VGS, with gate charge,                     TJ = driver junction temperature
+QG, at switching frequency, FSW, is determined by:                      ĂĂĂĂĂĂĂĂĂqJA = thermal characterization parameter relating
+       P GATE + Q G     V GS   F SW                                                    temperature rise to total power dissipation
+                                                         (eq. 4)
+                                                                                 TB = board temperature in location defined
+  This needs to be calculated for the high−side and low−side
+GaN FETs where the QG can possibly be different if the
+devices are not the same
+
+
+
+
+                                                         www.onsemi.com                                           Share Feedback
+                                                                   18                                             Your Opinion Matters
+                                                           NCP51820
+
+  As an example, consider an application driving two                  which can potentially, in corner cases, cause a thermal
+GaN FETs with a gate charge of 5 nC each with VDD = 12 V              failure of NCP51820.
+(VDDH = VDDL = 5.2 V). At a switching frequency of                      Following are the safe conditions under which the Impact
+500 kHz, the total power dissipation is:                              Ionization current doesn’t occur:
+       P GATE + 5 nC     5.2 V     500 kHz   2 + 26 mW                     1. Systems where VHB < 150 V and VBOOT <
+                                                      (eq. 7)
+                                                                              170 V.
+       P DYNAMIC + 4 mA       12 V + 48 mW                                    OR
+                                                       (eq. 8)
+                                                                           2. Systems where VHB > 40 V before the start of
+       P TOTAL + 74 mW
+                                                       (eq. 9)
+                                                                              switching
+                                                                              OR
+  The QFN15 4x4 package has a junction−to−ambient                          3. Further, if the dv/dt of the VHB is kept under
+thermal characterization parameter of qJA = 245°C/W. In a                     0.1 V/ns, then the Impact Ionization current
+system application, the localized temperature around the                      substantially reduces.
+device is a function of the layout and construction of the
+PCB along with airflow across the surfaces. To ensure                 Mitigating Impact Ionization Current in Various
+reliable operation, the maximum junction temperature of the           Topologies
+device must not exceed the absolute maximum rating of                 • Flyback Converters and derivatives: Any topologies
+150°C; with 80% derating, TJ would be limited to 120°C.                 based on flyback or derivatives (DCM/CCM Flyback,
+Rearranging Equation 6 determines the board temperature                 Active Clamp Flyback, and AHB Flyback) do not show
+required to maintain the junction temperature below 120°C:              any Impact Ionization current. This is because that
+       T B + T J * (P TOTAL    q JA)                                    transformer in the flyback topology is connected to
+                                                      (eq. 10)
+                                                                        input directly hence the VHB at t = 0 is at input voltage
+       T B ≤ 120°C * (74 mW       245°CńW) + 102°C
+                                                      (eq. 11)          (> 40 V) satisfying the second conditioned mentioned
+                                                                        above.
+  Similarly, eq. 6 can be used to calculate the junction
+temperature (operating near room temperature) as:                     • Synchronous Boost Converter: Similar to flyback the
+                                                                        VHB at t=0 is at input voltage (> 40 V) so no Impact
+       T J + (74 mW     245°CńW) ) 25°C
+                                                      (eq. 12)          Ionization current flows.
+       T J + 43.13°C                                                  • Phase Shifted Full−bridge: The HB pin can be
+                                                      (eq. 13)
+                                                                        potentially at less than 40 V when switching starts. This
+                                                                        can cause Impact Ionization current to flow during
+IMPACT IONIZATION CURRENT                                               startup and in burst mode. This can be mitigated by
+   NCP51820 tends to exhibit an Impact Ionization current               adding parallel resistors (>1Meg) across the FETs.
+that flows from the boot pin (VB) to ground (GND) under                 Parallel resistors ensure that the switch node voltage is
+certain conditions. This happens when voltage on the bridge
+                                                                        at a voltage greater than 40 V before the switching
+pin (HB) is less than 40 V for a time greater than 100 ms and
+                                                                        starts.
+that is immediately followed by switching event that
+pulls−up the HB pin above 150 V. This current can
+                                                                      • High Voltage Synchronous Buck Converter:
+potentially last multiple switching cycle before it                     Synchronous buck presents the worst case for the
+diminishes. Furthermore, Impact Ionization current is not               Impact Ionization current. The HB is at a voltage equal
+seen in systems where the bulk voltage is always below 150              to output voltage always at t= 0. Hence at the startup or
+V i.e., HB node is never pulled above 150 V, for instance, a            in the cases of burst mode we see Impact Ionization
+48 V to 12 V full−bridge power converter.                               current when the Vout < 40 V. One potential solution
+   Figure 1 below shows an example of Impact Ionization                 can be pre−charging the output with VCC through a
+current. This example shows a half−bridge converter                     diode and running the system in soft−switching from
+running at 100 kHz frequency with 3 ms on−time. It shows                first pulse itself. However if the regulated Vout is less
+Impact Ionization current flowing in first three pulses during          than 40 V then there is a chance of Impact Ionization
+startup and subsiding thereafter.                                       current every burst cycle.
+   Depending on the duration and magnitude of the Impact                But as explained earlier this occurs only in case of HV
+Ionization current it can lead to thermal stress on the device          systems. When the bulk voltage is less than 150 V no
+                                                                        Impact Ionization current is seen.
+
+
+
+
+                                                       www.onsemi.com                                        Share Feedback
+                                                                 19                                          Your Opinion Matters
+                                              NCP51820
+
+
+
+
+Figure 32. 1 Impact Ionization Current in NCP51820. C1 is HB Node at 50 V/div and C2 is Impact Ionization
+                                           Current at 50 mA/div
+
+
+
+
+                                           www.onsemi.com                                   Share Feedback
+                                                   20                                       Your Opinion Matters
+                                                                                                                   MECHANICAL CASE OUTLINE
+                                                                                                                                                   PACKAGE DIMENSIONS
+
+
+
+                                                                                 QFN15 4x4, 0.5P
+                                                                                  CASE 485FN
+                                                                                    ISSUE B
+                                                                                                                                                                 DATE 24 JUL 2019
+
+
+
+
+                                   GENERIC
+                               MARKING DIAGRAM*
+
+                                           XXXXXX
+                                           XXXXXX
+                                            ALYWG
+                                              G
+
+                           XXXXXX = Specific Device Code
+                           A        = Assembly Location
+                           L        = Wafer Lot
+                           Y        = Year                        *This information is generic. Please refer to
+                                                                   device data sheet for actual part marking.
+                           W        = Work Week
+                                                                   Pb−Free indicator, “G” or microdot “ G”,
+                           G        = Pb−Free Package              may or may not be present. Some products
+                       (Note: Microdot may be in either location) may not follow the Generic Marking.
+
+
+
+                                                                                         Electronic versions are uncontrolled except when accessed directly from the Document Repository.
+ DOCUMENT NUMBER:                          98AON81104G                                   Printed versions are uncontrolled except when stamped “CONTROLLED COPY” in red.
+
+             DESCRIPTION:                  QFN15 4x4, 0.5P                                                                                                             PAGE 1 OF 1
+
+ onsemi and               are trademarks of Semiconductor Components Industries, LLC dba onsemi or its subsidiaries in the United States and/or other countries. onsemi reserves
+ the right to make changes without further notice to any products herein. onsemi makes no warranty, representation or guarantee regarding the suitability of its products for any particular
+ purpose, nor does onsemi assume any liability arising out of the application or use of any product or circuit, and specifically disclaims any and all liability, including without limitation
+ special, consequential or incidental damages. onsemi does not convey any license under its patent rights nor the rights of others.
+
+
+© Semiconductor Components Industries, LLC, 2018                                                                                                                       www.onsemi.com
+ onsemi,                , and other names, marks, and brands are registered and/or common law trademarks of Semiconductor Components Industries, LLC dba “onsemi” or its affiliates
+ and/or subsidiaries in the United States and/or other countries. onsemi owns the rights to a number of patents, trademarks, copyrights, trade secrets, and other intellectual property.
+ A listing of onsemi’s product/patent coverage may be accessed at www.onsemi.com/site/pdf/Patent−Marking.pdf. onsemi reserves the right to make changes at any time to any
+ products or information herein, without notice. The information herein is provided “as−is” and onsemi makes no warranty, representation or guarantee regarding the accuracy of the
+ information, product features, availability, functionality, or suitability of its products for any particular purpose, nor does onsemi assume any liability arising out of the application or use
+ of any product or circuit, and specifically disclaims any and all liability, including without limitation special, consequential or incidental damages. Buyer is responsible for its products
+ and applications using onsemi products, including compliance with all laws, regulations and safety requirements or standards, regardless of any support or applications information
+ provided by onsemi. “Typical” parameters which may be provided in onsemi data sheets and/or specifications can and do vary in different applications and actual performance may
+ vary over time. All operating parameters, including “Typicals” must be validated for each customer application by customer’s technical experts. onsemi does not convey any license
+ under any of its intellectual property rights nor the rights of others. onsemi products are not designed, intended, or authorized for use as a critical component in life support systems
+ or any FDA Class 3 medical devices or medical devices with a same or similar classification in a foreign jurisdiction or any devices intended for implantation in the human body. Should
+ Buyer purchase or use onsemi products for any such unintended or unauthorized application, Buyer shall indemnify and hold onsemi and its officers, employees, subsidiaries, affiliates,
+ and distributors harmless against all claims, costs, damages, and expenses, and reasonable attorney fees arising out of, directly or indirectly, any claim of personal injury or death
+ associated with such unintended or unauthorized use, even if such claim alleges that onsemi was negligent regarding the design or manufacture of the part. onsemi is an Equal
+ Opportunity/Affirmative Action Employer. This literature is subject to all applicable copyright laws and is not for resale in any manner.
+
+
+ADDITIONAL INFORMATION
+    TECHNICAL PUBLICATIONS:                                                                               ONLINE SUPPORT: www.onsemi.com/support
+    Technical Library: www.onsemi.com/design/resources/technical−documentation                            For additional information, please contact your local Sales Representative at
+    onsemi Website: www.onsemi.com                                                                        www.onsemi.com/support/sales
+
+
+
+
+

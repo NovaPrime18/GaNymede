@@ -1,0 +1,1757 @@
+                                Product          Order              Technical                Tools &            Support &
+                                Folder           Now                Documents                Software           Community
+
+
+
+                                                                                                                                         LM5113
+                                                                                                        SNVS725I – JUNE 2011 – REVISED OCTOBER 2019
+
+
+                                LM5113 80-V, 1.2-A, 5-A, Half Bridge GaN Driver
+1 Features                                                                          3 Description
+1•   Independent high-side and low-side                                             The LM5113 device is designed to drive both the
+     TTL logic inputs                                                               high-side and the low-side enhancement mode
+                                                                                    Gallium Nitride (GaN) FETs in a synchronous buck or
+•    1.2 A / 5 A peak source/sink current                                           a half bridge configuration. The floating high-side
+•    High-side floating bias voltage rail                                           driver is capable of driving a high-side enhancement
+     Operates up to 100 VDC                                                         mode GaN FET operating up to 100 V. The high-side
+•    Internal bootstrap supply voltage clamping                                     bias voltage is generated using a bootstrap technique
+                                                                                    and is internally clamped at 5.2 V, which prevents the
+•    Split outputs for adjustable                                                   gate voltage from exceeding the maximum gate-
+     turnon/turnoff strength                                                        source voltage rating of enhancement mode GaN
+•    0.6-Ω / 2.1-Ω pulldown/pullup resistance                                       FETs. The inputs of the LM5113 are TTL logic
+•    Fast propagation times (28 ns typical)                                         compatible, and can withstand input voltages up to 14
+                                                                                    V regardless of the VDD voltage. The LM5113 has
+•    Excellent propagation delay matching                                           split gate outputs, providing flexibility to adjust the
+     (1.5 ns typical)                                                               turnon and turnoff strength independently.
+•    Supply rail undervoltage lockout
+                                                                                    The LMG1205 is an enhancement over the LM5113.
+•    Low power consumption                                                          The LMG1205 takes the design of the LM5113 and
+                                                                                    includes start-up logic, level shifter, and power-off
+2 Applications                                                                      Vgs clamp enhancements to provide a more robust
+•    Merchant telecom rectifiers                                                    solution.
+•    Merchant DC/DC                                                                 In addition, the strong sink capability of the LM5113
+•    Closed loop stepper motor drive                                                maintains the gate in the low state, preventing
+                                                                                    unintended turnon during switching. The LM5113 can
+•    Baseband unit (BBU)                                                            operate up to several MHz. The LM5113 is available
+•    Macro remote radio unit (RRU)                                                  in a standard WSON-10 pin package and a 12-bump
+                                                                                    DSBGA package. The WSON-10 pin package
+                                                                                    contains an exposed pad to aid power dissipation.
+                                                                                    The DSBGA package offers a compact footprint and
+                                                                                    minimized package inductance.
+
+                                                                                                        Device Information(1)
+                                                                                      PART NUMBER               PACKAGE        BODY SIZE (NOM)
+                                                                                                          WSON (10)            4.00 mm × 4.00 mm
+                                                                                    LM5113
+                                                                                                          DSBGA (12)           2.00 mm × 2.00 mm
+                                                                                    (1) For all available packages, see the orderable addendum at
+                                                                                        the end of the data sheet.
+
+                                                 Simplified Application Diagram
+                                                                                0.1 F
+                                                                                                  VIN
+
+                                                                    HB
+                                                                            HOH
+                                                         VDD
+                                                                            HOL
+                                                   1 F
+                                       Input                                   HS                        Load
+                                      Filter 1           HI        LM5113
+
+                                       Input
+                                                         LI                 LOH
+                                      Filter 2
+                                                                            LOL
+                                                              EP         VSS
+
+
+
+
+1
+
+
+
+
+       An IMPORTANT NOTICE at the end of this data sheet addresses availability, warranty, changes, use in safety-critical applications,
+       intellectual property matters and other important disclaimers. PRODUCTION DATA.
+LM5113
+SNVS725I – JUNE 2011 – REVISED OCTOBER 2019                                                                                                                             www.ti.com
+
+
+                                                                           Table of Contents
+    1   Features .................................................................. 1                 7.3 Feature Description................................................. 11
+    2   Applications ........................................................... 1                    7.4 Device Functional Modes........................................ 13
+    3   Description ............................................................. 1            8     Application and Implementation ........................ 14
+    4   Revision History..................................................... 2                       8.1 Application Information............................................ 14
+                                                                                                      8.2 Typical Application ................................................. 14
+    5   Pin Configuration and Functions ......................... 4
+    6   Specifications......................................................... 5              9 Power Supply Recommendations...................... 18
+         6.1    Absolute Maximum Ratings ...................................... 5              10 Layout................................................................... 19
+         6.2    ESD Ratings.............................................................. 5           10.1 Layout Guidelines ................................................. 19
+         6.3    Recommended Operating Conditions....................... 5                             10.2 Layout Examples................................................... 20
+         6.4    Thermal Information ................................................. 5        11 Device and Documentation Support ................. 21
+         6.5    Electrical Characteristics .......................................... 6               11.1    Documentation Support ........................................ 21
+         6.6    Switching Characteristics .......................................... 7                11.2    Support Resources ............................................... 21
+         6.7    Typical Characteristics .............................................. 8              11.3    Trademarks ........................................................... 21
+    7   Detailed Description ............................................ 11                          11.4    Electrostatic Discharge Caution ............................ 21
+         7.1 Overview ................................................................. 11            11.5    Glossary ................................................................ 21
+         7.2 Functional Block Diagram ....................................... 11               12 Mechanical, Packaging, and Orderable
+                                                                                                  Information ........................................................... 21
+
+
+
+4 Revision History
+NOTE: Page numbers for previous revisions may differ from page numbers in the current version.
+
+Changes from Revision H (January 2018) to Revision I                                                                                                                             Page
+
+•   Removed "NRND" from data sheet title.................................................................................................................................. 1
+•   Removed NRND disclosure statement .................................................................................................................................. 1
+
+
+Changes from Revision G (January 2016) to Revision H                                                                                                                             Page
+
+•   Changed data sheet title from: LM5113 100 V 1.2-A / 5-A, Half-Bridge Gate Driver for Enhancement Mode GaN
+    FETs to: LM5113 80-V, 1.2-A, 5-A, Half Bridge GaN Driver .................................................................................................. 1
+•   Added Not Recommended for New Designs statement to the data sheet............................................................................. 1
+•   Added content to the Description section .............................................................................................................................. 1
+•   Changed the first page key graphic ....................................................................................................................................... 1
+•   Removed HB to VDD parameter from the Absolute Maximum Ratings table........................................................................ 5
+•   Changed the HS to VSS maximum from: 100 V to: 93 V....................................................................................................... 5
+•   Changed the HB to VSS maximum from: 107 V to: V(HS) + 7 V........................................................................................... 5
+•   Changed the human-body model value from: ±2000 to: ±1000 ............................................................................................. 5
+•   Changed HS maximum from: 100 V to: 90 V ........................................................................................................................ 5
+•   Changed the Functional Block Diagram ............................................................................................................................... 11
+•   Changed the last paragraph and add new images to the Input and Output section ........................................................... 11
+•   Added content to the Start-up and UVLO section ............................................................................................................... 12
+
+
+Changes from Revision F (April 2013) to Revision G                                                                                                                               Page
+
+•   Added ESD Ratings table, Feature Description section, Device Functional Modes, Application and Implementation
+    section, Power Supply Recommendations section, Layout section, Device and Documentation Support section, and
+    Mechanical, Packaging, and Orderable Information section .................................................................................................. 1
+
+
+
+
+2        Submit Documentation Feedback                                                                           Copyright © 2011–2019, Texas Instruments Incorporated
+
+                                                                          Product Folder Links: LM5113
+                                                                                                                                                         LM5113
+www.ti.com                                                                                                     SNVS725I – JUNE 2011 – REVISED OCTOBER 2019
+
+
+
+Changes from Revision E (April 2013) to Revision F                                                                                                            Page
+
+•   Changed layout of National Data Sheet to TI format ............................................................................................................. 1
+
+
+
+
+Copyright © 2011–2019, Texas Instruments Incorporated                                                               Submit Documentation Feedback                   3
+                                                                Product Folder Links: LM5113
+LM5113
+SNVS725I – JUNE 2011 – REVISED OCTOBER 2019                                                                                            www.ti.com
+
+
+5 Pin Configuration and Functions
+
+                        DPR Package
+            10-Pin WSON With Exposed Thermal Pad                                                          YFX Package
+                         Top View                                                                        12-Pin DSBGA
+                                                                                                           Top View
+
+               VDD     1                       10 LOH
+                                                                                              A    LOL     VSS     VDD      LI
+                HB     2                       9   LOL
+
+               HOH     3    Thermal Pad        8   VSS                                             LOH                       HI
+                                                                                              B
+               HOL     4                       7   LI
+                                                                                              C     HS                      VDD
+                HS     5                       6   HI
+
+                                                                                              D    HOL     HOH      HB      HS
+
+
+
+                                                                                                     1      2        3       4
+
+                                                                Pin Functions
+                 PIN
+                                        TYPE (1)                                           DESCRIPTION
+NAME           WSON        DSBGA
+                                                    5-V Positive gate drive supply: locally decouple to VSS using low ESR/ESL capacitor
+VDD               1        A3, C4 (2)      P
+                                                    located as close to the IC as possible.
+                                                    High-side gate driver bootstrap rail: connect the positive terminal of the bootstrap capacitor
+HB                2           D3           P        to HB and the negative terminal to HS. The bootstrap capacitor should be placed as close
+                                                    to the IC as possible.
+                                                    High-side gate driver turnon output: connect to the gate of high-side GaN FET with a short,
+HOH               3           D2           O
+                                                    low inductance path. A gate resistor can be used to adjust the turnon speed.
+                                                    High-side gate driver turnoff output: connect to the gate of high-side GaN FET with a short,
+HOL               4           D1           O
+                                                    low inductance path. A gate resistor can be used to adjust the turnoff speed.
+                                                    High-side GaN FET source connection: connect to the bootstrap capacitor negative
+HS                5        C1, D4 (2)      P
+                                                    terminal and the source of the high-side GaN FET.
+                                                    High-side driver control input. The LM5113 inputs have TTL type thresholds. Unused
+HI                6           B4           I
+                                                    inputs should be tied to ground and not left open.
+                                                    Low-side driver control input. The LM5113 inputs have TTL type thresholds. Unused inputs
+LI                7           A4           I
+                                                    should be tied to ground and not left open.
+VSS               8           A2           G        Ground return: all signals are referenced to this ground.
+                                                    Low-side gate driver sink-current output: connect to the gate of the low-side GaN FET with
+LOL               9           A1           O
+                                                    a short, low inductance path. A gate resistor can be used to adjust the turnoff speed.
+                                                    Low-side gate driver source-current output: connect to the gate of high-side GaN FET with
+LOH              10           B1           O
+                                                    a short, low inductance path. A gate resistor can be used to adjust the turnon speed.
+Exposed                                             Exposed pad: TI recommends that the exposed pad on the bottom of the package be
+                 EP           —           —
+Pad                                                 soldered to ground plane on the printed-circuit board to aid thermal dissipation.
+
+(1)   I = Input, O = Output, G = Ground, P = Power
+(2)   A3 and C4, C1 and D4 are internally connected
+
+
+
+
+4        Submit Documentation Feedback                                                         Copyright © 2011–2019, Texas Instruments Incorporated
+
+                                                          Product Folder Links: LM5113
+                                                                                                                                        LM5113
+www.ti.com                                                                                    SNVS725I – JUNE 2011 – REVISED OCTOBER 2019
+
+
+6 Specifications
+6.1 Absolute Maximum Ratings
+over operating free-air temperature range (unless otherwise noted) (1)
+                                                                                                       MIN                   MAX         UNIT
+VDD to VSS                                                                                             –0.3                   7           V
+HB to HS                                                                                               –0.3                   7           V
+LI or HI input                                                                                         –0.3                   15          V
+LOH, LOL output                                                                                        –0.3             VDD + 0.3         V
+HOH, HOL output                                                                                    VHS – 0.3            VHB +0.3          V
+HS to VSS                                                                                                  –5                 93          V
+HB to VSS                                                                                                   0            VHS + 7          V
+Operating junction temperature                                                                                                150         °C
+Storage temperature, Tstg                                                                                  –55                150         °C
+
+(1)   Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress ratings
+      only, which do not imply functional operation of the device at these or any other conditions beyond those indicated under Recommended
+      Operating Conditions. Exposure to absolute-maximum-rated conditions for extended periods may affect device reliability.
+
+6.2 ESD Ratings
+                                                                                                                              VALUE      UNIT
+                                       Human-body model (HBM), per ANSI/ESDA/JEDEC JS-001 (1)                                 ±2000
+V(ESD)      Electrostatic discharge                                                                                                           V
+                                       Charged-device model (CDM), per JEDEC specification JESD22-C101 (2)                    ±1000
+
+(1)   JEDEC document JEP155 states that 500-V HBM allows safe manufacturing with a standard ESD control process.
+(2)   JEDEC document JEP157 states that 250-V CDM allows safe manufacturing with a standard ESD control process.
+
+6.3 Recommended Operating Conditions
+over operating free-air temperature range (unless otherwise noted)
+                                                                                                  MIN            NOM          MAX       UNIT
+VDD                                                                                                4.5                            5.5    V
+LI or HI input                                                                                         0                           14    V
+HS                                                                                                    –5                           90    V
+HB                                                                                            VHS + 4                  VHS + 5.5         V
+HS slew rate                                                                                                                       50   V/ns
+Operating junction temperature                                                                    –40                          125       °C
+
+
+6.4 Thermal Information
+                                                                                                           LM5113
+                                      THERMAL METRIC (1)                                   DPR (WSON)            YFX (DSBGA)            UNIT
+                                                                                              10 PINS               12 PINS
+RθJA             Junction-to-ambient thermal resistance                                         37.5                   76.8             °C/W
+RθJC(top)        Junction-to-case (top) thermal resistance                                      35.8                   0.6              °C/W
+RθJB             Junction-to-board thermal resistance                                           14.7                   12.0             °C/W
+ψJT              Junction-to-top characterization parameter                                     0.3                    1.6              °C/W
+ψJB              Junction-to-board characterization parameter                                   14.9                   12.0             °C/W
+RθJC(bot)        Junction-to-case (bottom) thermal resistance                                   4.1                     –               °C/W
+
+(1)   For more information about traditional and new thermal metrics, see the Semiconductor and IC Package Thermal Metrics application
+      report.
+
+
+
+
+Copyright © 2011–2019, Texas Instruments Incorporated                                             Submit Documentation Feedback                   5
+                                                          Product Folder Links: LM5113
+LM5113
+SNVS725I – JUNE 2011 – REVISED OCTOBER 2019                                                                                        www.ti.com
+
+
+6.5 Electrical Characteristics
+Specifications are TJ = 25°C. Unless otherwise specified: VDD = VHB = 5 V, VSS = VHS = 0 V.
+No load on LOL and HOL or HOH and HOL (1).
+                  PARAMETER                                      TEST CONDITIONS                       MIN       TYP       MAX       UNIT
+SUPPLY CURRENTS
+                                                                            TJ = 25°C                            0.07
+IDD        VDD quiescent current                 LI = HI = 0 V                                                                        mA
+                                                                            TJ = –40°C to 125°C                              0.1
+                                                                            TJ = 25°C                             2.0
+IDDO       VDD operating current                 f = 500 kHz                                                                          mA
+                                                                            TJ = –40°C to 125°C                              3.0
+                                                                            TJ = 25°C                            0.08
+IHB        Total HB quiescent current            LI = HI = 0 V                                                                        mA
+                                                                            TJ = –40°C to 125°C                              0.1
+                                                                            TJ = 25°C                             1.5
+IHBO       Total HB operating current            f = 500 kHz                                                                          mA
+                                                                            TJ = –40°C to 125°C                              2.5
+                                                                            TJ = 25°C                             0.1
+IHBS       HB to VSS quiescent current           HS = HB = 100 V                                                                      µA
+                                                                            TJ = –40°C to 125°C                                8
+                                                                            TJ = 25°C                             0.4
+IHBSO      HB to VSS operating current           f = 500 kHz                                                                          mA
+                                                                            TJ = –40°C to 125°C                              1.0
+INPUT PINS
+                                                                            TJ = 25°C                            2.06
+VIR        Input voltage threshold               Rising edge                                                                           V
+                                                                            TJ = –40°C to 125°C       1.89                 2.18
+                                                                            TJ = 25°C                            1.66
+VIF        Input voltage threshold               Falling edge                                                                          V
+                                                                            TJ = –40°C to 125°C       1.48                 1.76
+VIHYS      Input voltage hysteresis                                                                               400                 mV
+                                                 TJ = 25°C                                                        200
+RI         Input pulldown resistance                                                                                                  kΩ
+                                                 TJ = –40°C to 125°C                                   100                  300
+UNDERVOLTAGE PROTECTION
+                                                 TJ = 25°C                                                        3.8
+VDDR       VDD rising threshold                                                                                                        V
+                                                 TJ = –40°C to 125°C                                    3.2                  4.5
+VDDH       VDD threshold hysteresis                                                                               0.2                  V
+                                                 TJ = 25°C                                                        3.2
+VHBR       HB rising threshold                                                                                                         V
+                                                 TJ = –40°C to 125°C                                    2.5                  3.9
+VHBH       HB threshold hysteresis                                                                                0.2                  V
+BOOTSTRAP DIODE
+                                                                            TJ = 25°C                            0.45
+VDL        Low-current forward voltage           IVDD-HB = 100 µA                                                                      V
+                                                                            TJ = –40°C to 125°C                            0.65
+                                                                            TJ = 25°C                            0.90
+VDH        High-current forward voltage          IVDD-HB = 100 mA                                                                      V
+                                                                            TJ = –40°C to 125°C                            1.00
+                                                                            TJ = 25°C                            1.85
+RD         Dynamic resistance                    IVDD-HB = 100 mA                                                                      Ω
+                                                                            TJ = –40°C to 125°C                            3.60
+                                                                            TJ = 25°C                             5.2
+           HB-HS clamp                           Regulation voltage                                                                    V
+                                                                            TJ = –40°C to 125°C         4.7                5.45
+
+(1)    Minimum and maximum limits are 100% production tested at 25°C. Limits over the operating temperature range are ensured through
+       correlation using Statistical Quality Control (SQC) methods. Limits are used to calculate Average Outgoing Quality Level (AOQL).
+
+
+
+
+6         Submit Documentation Feedback                                                   Copyright © 2011–2019, Texas Instruments Incorporated
+
+                                                       Product Folder Links: LM5113
+                                                                                                                                   LM5113
+www.ti.com                                                                                     SNVS725I – JUNE 2011 – REVISED OCTOBER 2019
+
+
+Electrical Characteristics (continued)
+Specifications are TJ = 25°C. Unless otherwise specified: VDD = VHB = 5 V, VSS = VHS = 0 V.
+No load on LOL and HOL or HOH and HOL(1).
+                  PARAMETER                                         TEST CONDITIONS                      MIN      TYP     MAX      UNIT
+LOW- AND HIGH-SIDE GATE DRIVER
+                                                                               TJ = 25°C                          0.06
+VOL      Low-level output voltage                   IHOL = ILOL = 100 mA                                                              V
+                                                                               TJ = –40°C to 125°C                        0.10
+         High-level output voltage                                             TJ = 25°C                          0.21
+VOH      VOH = VDD – LOH                            IHOH = ILOH = 100 mA                                                              V
+         or VOH = HB – HOH                                                     TJ = –40°C to 125°C                        0.31
+IOHL     Peak source current                        HOH, LOH = 0 V                                                 1.2                A
+IOLL     Peak sink current                          HOL, LOL = 5 V                                                  5                 A
+IOHLK    High-level output leakage current          HOH, LOH = 0 V             TJ = –40°C to 125°C                         1.5        µA
+IOLLK    Low-level output leakage current           HOL, LOL = 5 V             TJ = –40°C to 125°C                         1.5        µA
+
+
+6.6 Switching Characteristics
+over operating free-air temperature range (unless otherwise noted)
+                PARAMETER                                          TEST CONDITIONS                       MIN      TYP      MAX        UNIT
+                                                                                TJ = 25°C                         26.5
+tLPHL      LO turnoff propagation delay          LI falling to LOL falling                                                             ns
+                                                                                TJ = –40°C to 125°C                        45.0
+                                                                                TJ = 25°C                         28.0
+tLPLH      LO turnon propagation delay           LI rising to LOH rising                                                               ns
+                                                                                TJ = –40°C to 125°C                        45.0
+                                                                                TJ = 25°C                         26.5
+tHPHL      HO turnoff propagation delay          HI falling to HOL falling                                                             ns
+                                                                                TJ = –40°C to 125°C                        45.0
+                                                                                TJ = 25°C                         28.0
+tHPLH      HO turnon propagation delay           HI rising to HOH rising                                                               ns
+                                                                                TJ = –40°C to 125°C                        45.0
+           Delay matching                        TJ = 25°C                                                         1.5
+tMON                                                                                                                                   ns
+           LO on & HO off                        TJ = –40°C to 125°C                                                         8.0
+           Delay matching                        TJ = 25°C                                                         1.5
+tMOFF                                                                                                                                  ns
+           LO off & HO on                        TJ = –40°C to 125°C                                                         8.0
+tHRC       HO rise time (0.5 V – 4.5 V)          CL = 1000 pF                                                      7.0                 ns
+tLRC       LO rise time (0.5 V – 4.5 V)          CL = 1000 pF                                                      7.0                 ns
+tHFC       HO fall time (0.5 V – 4.5 V)          CL = 1000 pF                                                      1.5                 ns
+tLFC       LO fall time (0.5 V – 4.5 V)          CL = 1000 pF                                                      1.5                 ns
+           Minimum input pulse width
+tPW                                                                                                                10                  ns
+           that changes the output
+           Bootstrap diode
+tBS                                              IF = 100 mA, IR = 100 mA                                          40                  ns
+           reverse recovery time
+
+
+
+
+Copyright © 2011–2019, Texas Instruments Incorporated                                                 Submit Documentation Feedback          7
+                                                           Product Folder Links: LM5113
+LM5113
+SNVS725I – JUNE 2011 – REVISED OCTOBER 2019                                                                                    www.ti.com
+
+
+
+
+                                      LI
+                                                                         LI
+                                                                         HI
+                                  HI                                          tHPLH
+                                                                              tLPLH
+                                                                                      tHPHL
+                                                                                      tLPHL
+                                  LO
+
+                                                                        LO
+                                                                        HO
+                                  HO
+
+                               tMON           tMOFF
+
+
+
+
+                                                   Figure 1. Timing Diagram
+
+
+6.7 Typical Characteristics
+
+
+
+
+           Figure 2. Peak Source Current vs Output Voltage                       Figure 3. Peak Sink Current vs Output Voltage
+
+
+
+
+                     Figure 4. IDDO vs Frequency                                          Figure 5. IHBO vs Frequency
+
+
+
+
+8      Submit Documentation Feedback                                                   Copyright © 2011–2019, Texas Instruments Incorporated
+
+                                                      Product Folder Links: LM5113
+                                                                                                                            LM5113
+www.ti.com                                                                                 SNVS725I – JUNE 2011 – REVISED OCTOBER 2019
+
+
+Typical Characteristics (continued)
+
+
+
+
+                        Figure 6. IDD vs Temperature                                      Figure 7. IHB vs Temperature
+
+
+
+
+           Figure 8. UVLO Rising Thresholds vs Temperature                      Figure 9. UVLO Falling Thresholds vs Temperature
+
+
+
+
+               Figure 10. Input Thresholds vs Temperature                     Figure 11. Input Threshold Hysteresis vs Temperature
+
+
+
+
+Copyright © 2011–2019, Texas Instruments Incorporated                                          Submit Documentation Feedback         9
+                                                        Product Folder Links: LM5113
+LM5113
+SNVS725I – JUNE 2011 – REVISED OCTOBER 2019                                                                               www.ti.com
+
+
+Typical Characteristics (continued)
+
+
+
+
+             Figure 12. Bootstrap Diode Forward Voltage                     Figure 13. Propagation Delay vs Temperature
+
+
+
+
+           Note: Unless otherwise specified,                             Note: Unless otherwise specified,
+           VDD = VHB = 5 V, VSS = VHS = 0 V.                             VDD = VHB = 5 V, VSS = VHS = 0 V.
+
+           Figure 14. LO & HO Gate Drive – High/Low Level                Figure 15. HB Regulation Voltage vs Temperature
+                   Output Voltage vs Temperature
+
+
+
+
+10     Submit Documentation Feedback                                              Copyright © 2011–2019, Texas Instruments Incorporated
+
+                                                 Product Folder Links: LM5113
+                                                                                                                        LM5113
+www.ti.com                                                                             SNVS725I – JUNE 2011 – REVISED OCTOBER 2019
+
+
+7 Detailed Description
+
+7.1 Overview
+The LM5113 is a high frequency high- and low- side gate driver for enhancement mode Gallium Nitride (GaN)
+FETs in a synchronous buck or a half bridge configuration. The floating high-side driver is capable of driving a
+high-side enhancement mode GaN FET operating up to 100 V. The high-side bias voltage is generated using a
+bootstrap technique and is internally clamped at 5.2 V, which prevents the gate voltage from exceeding the
+maximum gate-source voltage rating of enhancement mode GaN FETs. The LM5113 has split gate outputs with
+strong sink capability, providing flexibility to adjust the turnon and turnoff strength independently.
+The LM5113 can operate up to several MHz, and available in a standard WSON-10 pin package and a 12-bump
+DSBGA package. The WSON-10 pin package contains an exposed pad to aid power dissipation. The DSBGA
+package offers a compact footprint and minimized package inductance.
+
+7.2 Functional Block Diagram
+
+
+                                                                                                HB
+                                            UVLO
+                                          & CLAMP
+                                                                                                HOH
+                                                          LEVEL                                 HOL
+                                                          SHIFT
+
+EXT HI                                                                                          HS
+                   HI
+
+                                                                                                VDD
+
+
+                                       UVLO
+                                                                                                LOH
+EXT LI                                                                                          LOL
+                   LI
+                                                                                                VSS
+
+
+
+                                                                        Copyright © 2017, Texas Instruments Incorporated
+
+7.3 Feature Description
+7.3.1 Input and Output
+The inputs are independently controlled with TTL input thresholds, and can withstand voltages up to 14 V
+regardless of the VDD voltage, which means it could be directly connected to the outputs of PWM controllers
+with up to 14-V power supply, saving a buffer stage between output of higher-voltage powered controller, for
+example LM5025 with 10 V, and input of the LM5113.
+The output pulldown and pullup resistance of LM5113 is optimized for enhancement mode GaN FETs to achieve
+high frequency and efficient operation. The 0.6-Ω pulldown resistance provides a robust low impedance turnoff
+path necessary to eliminate undesired turnon induced by high dv/dt or high di/dt. The 2.1-Ω pullup resistance
+helps reduce the ringing and over-shoot of the switch node voltage. The split outputs of the LM5113 offer
+flexibility to adjust the turnon and turnoff speed by independently adding additional impedance in either the
+turnon path, the turnoff path, or both.
+
+
+
+Copyright © 2011–2019, Texas Instruments Incorporated                                      Submit Documentation Feedback       11
+                                                        Product Folder Links: LM5113
+LM5113
+SNVS725I – JUNE 2011 – REVISED OCTOBER 2019                                                                                          www.ti.com
+
+
+Feature Description (continued)
+It is very important that the input signal of the two channels HI and LI, which has logic compatible threshold and
+hysteresis, must be tied to either VDD or VSS if they are not used. This inputs must not be left floating.
+Additionally, the input signals avoid pulses shorter than 3 ns by using the input filter to the HI and LI input pins.
+The values and part numbers of the circuit components are shown in the Figure 16.
+                                                       EXT HI       1k             HI
+
+
+
+                                                                                 22 pF
+
+
+
+                                     Figure 16. Input Filter 1 (High-Side Input Filter)
+
+If short pulses or short delays are required, the circuit in Figure 17 is recommended.
+                                                                   SN74LVC2G32YZP
+                                                                                                HI
+                                         EXT HI
+
+
+                                                          100 k
+                                                                          50 pF
+
+
+
+
+                                                    Copyright © 2017, Texas Instruments Incorporated
+
+                          Figure 17. Input Filter 1 for Short Pulses (High-Side Input Filter)
+
+7.3.2 Start-Up and UVLO
+The start-up voltage sequencing for this device is as follows: VDD voltage first, with the VIN voltage present
+thereafter.
+The LM5113 requires an external bootstrap diode with a 20-Ω series resistor to charge the high-side supply on a
+cycle-by-cycle basis. The recommended bootstrap diode options are BAT46, BAT41, or LL4148.
+The LM5113 has an Undervoltage Lockout (UVLO) on both the VDD and bootstrap supplies. When the VDD
+voltage is below the threshold voltage of 3.8 V, both the HI and LI inputs are ignored, to prevent the GaN FETs
+from being partially turned on. Also if there is insufficient VDD voltage, the UVLO will actively pull the LOL and
+HOL low. When the HB to HS bootstrap voltage is below the UVLO threshold of 3.2 V, only HOL is pulled low.
+Both UVLO threshold voltages have 200 mV of hysteresis to avoid chattering.
+
+                                        Table 1. VDD UVLO Feature Logic Operation
+        CONDITION (VHB-HS > VHBR for all cases below)                       HI                 LI                  HO                  LO
+             VDD - VSS < VDDR during device start-up                        H                   L                   L                   L
+             VDD - VSS < VDDR during device start-up                        L                  H                    L                   L
+             VDD - VSS < VDDR during device start-up                        H                  H                    L                   L
+             VDD - VSS < VDDR during device start-up                        L                   L                   L                   L
+          VDD - VSS < VDDR - VDDH after device start-up                     H                   L                   L                   L
+          VDD - VSS < VDDR - VDDH after device start-up                     L                  H                    L                   L
+          VDD - VSS < VDDR - VDDH after device start-up                     H                  H                    L                   L
+          VDD - VSS < VDDR - VDDH after device start-up                     L                   L                   L                   L
+
+
+
+
+12     Submit Documentation Feedback                                                         Copyright © 2011–2019, Texas Instruments Incorporated
+
+                                                       Product Folder Links: LM5113
+                                                                                                                               LM5113
+www.ti.com                                                                                  SNVS725I – JUNE 2011 – REVISED OCTOBER 2019
+
+
+                                           Table 2. VHB-HS UVLO Feature Logic Operation
+           CONDITION (VDD > VDDR for all cases below)                          HI           LI              HO                 LO
+                  VHB-HS < VHBR during device start-up                          H           L                L                  L
+                  VHB-HS < VHBR during device start-up                          L           H                L                  H
+                  VHB-HS < VHBR during device start-up                          H           H                L                  H
+                  VHB-HS < VHBR during device start-up                          L           L                L                  L
+                VHB-HS < VHBR - VHBH after device start-up                      H           L                L                  L
+                VHB-HS < VHBR - VHBH after device start-up                      L           H                L                  H
+                VHB-HS < VHBR - VHBH after device start-up                      H           H                L                  H
+                VHB-HS < VHBR - VHBH after device start-up                      L           L                L                  L
+
+
+7.3.3 HS Negative Voltage and Bootstrap Supply Voltage Clamping
+Due to the intrinsic feature of enhancement mode GaN FETs, the source-to-drain voltage of the bottom switch, is
+usually higher than a diode forward voltage drop when the gate is pulled low. This will cause negative voltage on
+HS pin. Moreover, this negative voltage transient will be even worse, considering layout and device drain/source
+parasitic inductances. With high side driver using the floating bootstrap configuration, Negative HS voltage can
+lead to an excessive bootstrap voltage which can damage the high-side GaN FET. The LM5113 solves this
+problem with an internal clamping circuit that prevents the bootstrap voltage from exceeding 5.2 V typical.
+
+7.3.4 Level Shift
+The level shift circuit is the interface from the high-side input to the high-side driver stage which is referenced to
+the switch node (HS). The level shift allows control of the HO output which is referenced to the HS pin and
+provides excellent delay matching with the low-side driver. Typical delay matching between LO and HO is around
+1.5 ns.
+
+7.4 Device Functional Modes
+Table 3 shows the device truth table.
+
+                                                               Table 3. Truth Table
+           HI                        LI                      HOH                    HOL             LOH                   LOL
+           L                         L                       Open                    L              Open                   L
+           L                         H                       Open                    L               H                   Open
+           H                         L                         H                    Open            Open                   L
+           H                         H                         H                    Open             H                   Open
+
+
+
+
+Copyright © 2011–2019, Texas Instruments Incorporated                                            Submit Documentation Feedback      13
+                                                             Product Folder Links: LM5113
+LM5113
+SNVS725I – JUNE 2011 – REVISED OCTOBER 2019                                                                          www.ti.com
+
+
+8 Application and Implementation
+
+                                                         NOTE
+             Information in the following applications sections is not part of the TI component
+             specification, and TI does not warrant its accuracy or completeness. TI’s customers are
+             responsible for determining suitability of components for their purposes. Customers should
+             validate and test their design implementation to confirm system functionality.
+
+
+8.1 Application Information
+To operate GaN transistors at very high switching frequencies and to reduce associated switching losses, a
+powerful gate driver is employed between the PWM output of controller and the gates of the GaN transistor.
+Also, gate drivers are indispensable when it is impossible for the PWM controller to directly drive the gates of the
+switching devices. With the advent of digital power, this situation is often encountered because the PWM signal
+from the digital controller is often a 3.3-V logic signal which cannot effectively turn on a power switch. Level shift
+circuit is required to boost the 3.3-V signal to the gate-drive voltage (such as 12 V) in order to fully turn on the
+power device and minimize conduction losses. Traditional buffer drive circuits based on NPN/PNP bipolar
+transistors in totem-pole arrangement prove inadequate with digital power because they lack level-shifting
+capability. Gate drivers effectively combine both the level-shifting and buffer-drive functions. Gate drivers also
+find other needs such as minimizing the effect of high-frequency switching noise (by placing the high-current
+driver IC physically close to the power switch), driving gate-drive transformers and controlling floating power-
+device gates, reducing power dissipation and thermal stress in controllers by moving gate charge power losses
+from the controller into the driver.
+The LM5113 is a MHz high- and low-side gate driver for enhancement mode Gallium Nitride (GaN) FETs in a
+synchronous buck or a half bridge configuration. The floating high-side driver is capable of driving a high-side
+enhancement mode GaN FET operating up to 100 V. The high-side bias voltage is generated using a bootstrap
+technique and is internally clamped at 5.2 V, which prevents the gate voltage from exceeding the maximum gate-
+source voltage rating of enhancement mode GaN FETs. The LM5113 has split gate outputs with strong sink
+capability, providing flexibility to adjust the turnon and turnoff strength independently.
+
+8.2 Typical Application
+The circuit in Figure 18 shows a synchronous buck converter to evaluate LM5113. Detailed synchronous buck
+converter specifications are listed in Design Requirements. The active clamping voltage mode controller LM5025
+is used for close-loop control and generates the PWM signals of the buck switch and the synchronous switch.
+For more information, refer to the Related Documentation section.
+
+
+
+
+14     Submit Documentation Feedback                                         Copyright © 2011–2019, Texas Instruments Incorporated
+
+                                              Product Folder Links: LM5113
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     www.ti.com
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                 L1                                                                              TP2
+                                                                                                                                                                   J1    VIN                                                                                             TP3                                                                                                                                                                                                             VOUT                J2
+                                                                                                                                                                                                                                                                                                                                                              11           10
+                                                                                                                                                                                                                                                                                                                                                               9            8                                SER1360-272KL
+                                                                                                                                                                               C2               C4        C5           C6     C7                                                                                                                               7            6                                2.7 H
+                                                                                                                                                                                        C3                                                                                                                                                                                                                                        C13   C14
+                                                                                                                                                                                                                                                                                                                                                                                                                                                   + C1
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                    C12       C10       C11
+                                                                                                                                                                   VIN                                                                                                                               C8                  C9                                    5            4                                                                                                                               VOUT
+                                                                                                                                                                               2.2 F                     2.2 F      2.2 F     2.2 F                                                                                                                                                                                               NU    1 uF         330 F          22 F      22 F      1 F
+                                                                                                                                                                                        2.2 F   2.2 F                                                                                                0.1 uF              0.01 uF                               3            2                                                                                                                                10V
+                                                                                                                                                                   J3
+                                                                                                                                                                                                                                                                                                                                                                         Q1                          3
+                                                                                                                                                                                                                                                                                                                                                                                                     5
+                                                                                                                                                                                                                                                                                                                                                                                                     7
+                                                                                                                                                                                                                                                                                                                                                                                                     9
+                                                                                                                                                                                                                                                                                                                                                                                                    11
+                                                                                                                                                                                                                                                                                                                                                                   1   EPC2001
+                                                                                                                                                                                                                                  TP4
+                                                                                                                                                                                                                                                                                                                                                                                              1                                                                                                              J4
+                                                                                                                                                                                                                                                                            TP1                                                                                                                                                                                                  TP5
+                                                                                                                                                                                                                                                                                                       GND                                                                                           2
+                                                                                                                                                                                                                                                                                                                                                                                                     4
+                                                                                                                                                                                                                                                                                                                                                                                                     6
+                                                                                                                                                                                                                                                                                                                                                                                                                                                            GND
+                                                                                                                                                                                                                            GND                                            EX VCC                                                                                                                    8
+                                                                                                                                                                                                                                                                                                                                                                                                    10
+                                                                                                                                                                                                                                                                                                                                                                                          Q2
+                                                                                                                                                                                                                                                                                                                                                                                         EPC2001
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      GND
+                                                                                                                                                                                                                                                                   D1                                                                                                                                     GND
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   Typical Application (continued)
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              R1
+                                                                                                                                                                                                                                                             MBR130T1G                                                                                                                                                D2                                                                      10.0
+                               Copyright © 2011–2019, Texas Instruments Incorporated
+
+
+
+
+                                                                                                                                                                           R2                                   R3                           R4
+                                                                                                                                                                                                                                             ±1%
+                                                                                                                        Input 15 V to 60 V, output 10 V, 800 kHz
+
+
+
+                                                                                                                                                                           100k                                 150k
+                                                                                                                                                                                                                                             49.9                                                                                                                                                                     MBR130T1G
+                                                                                                                                                                           ±1%
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                               R5
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                               374
+                                                                                                                                                                                                                                                                     U1 LP2982AIM5-5.0                        5V                                                                                                                                                                              R6
+                                                                                                                                                                                                                                                                   1                 5
+                                                                                                                                                                                                                                                                     IN        OUT                                                                                                                                                                                             C15            21.0k
+                                                                                                                                                                                                                R7                                                 3                       4                                                                                                                                                                                   1.5 nF
+                                                                                                                                                                               C16                C17                                        C18                        ON/OFF       BYP
+                                                                                                                                                                                                  NU            33.2k
+                                                                                                                                                                               220 pF                                                        0.1 F                             GND
+                                                                                                                                                                                                                                                         C19                                    C20           C21
+                                                                                                                                                                                                                                                                               2
+                                                                                                                                                                                                                                                         1 F                                    100 pF        2.2 F
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                        C22
+
+                                                                                                                                                                                                                                        GND                                                                                                                                                                                                         330 pF
+                                                                                                                                                                         GND                              GND
+                                                                                                                                                                                                                                                                               GND                                                                                                                                                          C23                R8
+                                                                                                                                                                                                                                                                                                                         C24                                       R9           R10
+                                                                                                                                                                                                                                                                                                                                            C25                                                                                         1500 pF               16.9k
+                                                                                                                                                                                                                                                                                               D3                        1 F                                       2R           0R
+                                                                                                                                                                                                                                                                                                                         6.3V
+                                                                                                                                                                                                                                                                                                                                            0.1 F                                                                                              5              U2
+                                                                                                                                                                                                                                                                                               NU                                                                                                                                                       4     LM8261M5
+                                                                                                                                                                                                                                                                                                                                                                                                                  C26                               +
+                                                                                                                                                                                                                                              U4                                                                                       U3                                                                                               1
+                                                                                                                                                                                                                                                                                               R11                 GND                                                                                            1 F
+                                                                                                                                                                                                                                         1                     3                                                                   2                     5                                                                                          -
+Product Folder Links: LM5113
+
+                                                                                                                                                                                                                                              VIN        CS1   ¬                                                                       HB           HS                                                                                                  3
+                                                                                                                                                                                                                                        16                     4
+                                                                                                                                                                                                                                                               ¬                               0R                                                        3                                                                                     2                                              R13
+                                                                                                                                                                                                                                          ¬ UVLO         CS2                                                                       1 VDD
+                                                                                                                                                                                                                                                                                                                                                HOH
+                                                                                                                                                                                                                                                                                                D4                                                                                                                                                                                            6.98k
+                                                                                                                                                                                                                                         2             8                       GND                                                                       4
+                                                                                       Figure 18. Application Circuit
+
+                                                                                                                                                                                                                                                                                                                                   6 HI
+                                                                                                                                                                                                                                          ¬ RAMP OUTA ¬                                                                                            HOL
+                                                                                                                                                                                                                                        12                                                      NU                                 7                     10
+                                                                                                                                                                                                                                          ¬ SS   OUTB ¬9                                       R14                                     LI          LOH                                                                                         GND
+                                                                                                                                                                                                                                        15             13                                       0R                                 8 VSS           LOL 9
+                                                                                                                                                                                                                                          ¬ SYNC COMP                                                                                         EP
+                                                                                                                                                                                                                                        14                                                                         C27       C28
+                                                                                                                                                                                                                                          ¬ RT
+                                                                                                                                                                                                                                                       5       ¬                                                                                                                                                                                                                         GND
+                                                                                                                                                                                                                                                  TIME                                                             NU        NU                    LM5113
+                                                                                                                                                                                                                                          ¬
+                                                                                                                                                                                                                                         6 REF
+                                                                                                                                                                                                                                                       11                             R15
+                                                                                                                                                                                                                                                 AGND                                                                                                                                                                                                                          C29
+                                                                                                                                                                                                                                         7             10                             4.02k                                                                                                                                                                           R16
+                                                                                                                                                                                                                                            VCC PGND                                                                                                                                                                                                                           1 F
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                      21.0k
+                                                                                                                                                                                    C30                 R17                                         LM5025
+                                                                                                                                                                                                        7.50k     C31             C32                                                                                                        GND                                              D5
+                                                                                                                                                                                    0.01 F                                                                                                                                                                             R18
+                                                                                                                                                                                                                  0.1 F           1 F                                    GND
+
+                                                                                                                                                                                                                                                                                                                                                                       0                             MBR130T1G
+                                                                                                                                                                                                                                                                                                                                                                                         D6
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                GND
+                                                                                                                                                                                                                                                                                                                                                                                      1N4148W-7-F
+                                                                                                                                                                               GND                                                                                                                                                                                                                R19
+
+                                                                                                                                                                                                                                                                                                                                                                                                  21.0k
+
+
+
+
+                               Submit Documentation Feedback
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     SNVS725I – JUNE 2011 – REVISED OCTOBER 2019
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   LM5113
+                               15
+LM5113
+SNVS725I – JUNE 2011 – REVISED OCTOBER 2019                                                                                      www.ti.com
+
+
+Typical Application (continued)
+8.2.1 Design Requirements
+Table 4 lists the design requirements for the typical application.
+
+                                                  Table 4. Design Parameters
+                                         PARAMETER                          SPECIFICATION
+                                      Input operating range                    15 – 60 V
+                                         Output voltage                             10 V
+                                    Output current, 48-V input                      10 A
+                                    Output current, 60-V input                      7A
+                                     Efficiency at 48 V, 10 A                       >90%
+                                              Frequency                         800 kHz
+
+8.2.2 Detailed Design Procedure
+This procedure outlines the design considerations of LM5113 in a synchronous buck converter with enhancement
+mode Gallium Nitride (GaN) FET. Refer to Figure 18 for component names and network locations. For additional
+design help, see Related Documentation.
+
+8.2.2.1 VDD Bypass Capacitor
+The VDD bypass capacitor provides the gate charge for the low-side and high-side transistors and to absorb the
+reverse recovery charge of the bootstrap diode. The required bypass capacitance can be calculated with
+Equation 1.
+
+
+                                                                                                                                          (1)
+QgH and QgL are gate charge of the high-side and low-side transistors respectively. Qrr is the reverse recovery
+charge of the bootstrap diode, which is typically around 4 nC. ΔV is the maximum allowable voltage drop across
+the bypass capacitor. A 0.1-µF or larger value, good-quality, ceramic capacitor is recommended. The bypass
+capacitor should be placed as close to the pins of the IC as possible to minimize the parasitic inductance.
+
+8.2.2.2 Bootstrap Capacitor
+The bootstrap capacitor provides the gate charge for the high-side switch, DC bias power for HB undervoltage
+lockout circuit, and the reverse recovery charge of the bootstrap diode. The required bypass capacitance can be
+calculated with Equation 2.
+
+
+                                                                                                                                          (2)
+IHB is the quiescent current of the high-side driver. ton is the maximum on-time period of the high-side transistor.
+A good-quality, ceramic capacitor should be used for the bootstrap capacitor. TI recommends placing the
+bootstrap capacitor as close to the HB and HS pins as possible.
+
+8.2.2.3 Power Dissipation
+The power consumption of the driver is an important measure that determines the maximum achievable
+operating frequency of the driver. It should be kept below the maximum power dissipation limit of the package at
+the operating temperature. The total power dissipation of the LM5113 is the sum of the gate driver losses and the
+bootstrap diode power loss.
+The gate driver losses are incurred by charge and discharge of the capacitive load. It can be approximated as:
+                                                                                                                                          (3)
+CLoadH and CLoadL are the high-side and the low-side capacitive loads, respectively. It can also be calculated with
+the total input gate charge of the high-side and the low-side transistors as:
+
+                                                                                                                                          (4)
+16     Submit Documentation Feedback                                                     Copyright © 2011–2019, Texas Instruments Incorporated
+
+                                                     Product Folder Links: LM5113
+                                                                                                                              LM5113
+www.ti.com                                                                                  SNVS725I – JUNE 2011 – REVISED OCTOBER 2019
+
+
+There are some additional losses in the gate drivers due to the internal CMOS stages used to buffer the LO and
+HO outputs. The following plot shows the measured gate driver power dissipation versus frequency and load
+capacitance. At higher frequencies and load capacitance values, the power dissipation is dominated by the
+power losses driving the output loads and agrees well with the above equations. This plot can be used to
+approximate the power losses due to the gate drivers.
+
+
+
+
+            Gate Driver Power Dissipation (LO+HO), VDD = +5 V
+
+                                         Figure 19. Neglecting Bootstrap Diode Losses
+
+The bootstrap diode power loss is the sum of the forward bias power loss that occurs while charging the
+bootstrap capacitor and the reverse bias power loss that occurs during reverse recovery. Because each of these
+events happens once per cycle, the diode power loss is proportional to the operating frequency. Larger
+capacitive loads require more energy to recharge the bootstrap capacitor resulting in more losses. Higher input
+voltages (VIN) to the half bridge also result in higher reverse recovery losses.
+The following two plots illustrate the forward bias power loss and the reverse bias power loss of the bootstrap
+diode respectively. The plots are generated based on calculations and lab measurements of the diode reverse
+time and current under several operating conditions. The plots can be used to predict the bootstrap diode power
+loss under different operating conditions.
+
+
+
+
+ The Load of High-Side Driver is a GaN FET with Total Gate Charge      The Load of High-Side Driver is a GaN FET with Total Gate Charge
+ of 10 nC.                                                             of 10 nC.
+                Figure 20. Forward Bias Power Loss of                              Figure 21. Reverse Recovery Power Loss of
+                      Bootstrap Diode VIN = 50 V                                            Bootstrap Diode VIN = 50 V
+
+
+The sum of the driver loss and the bootstrap diode loss is the total power loss of the IC. For a given ambient
+temperature, the maximum allowable power loss of the IC can be defined as Equation 5.
+         (TJ - TA)
+     P=
+            TJA                                                                                             (5)
+
+
+
+
+Copyright © 2011–2019, Texas Instruments Incorporated                                           Submit Documentation Feedback         17
+                                                        Product Folder Links: LM5113
+LM5113
+SNVS725I – JUNE 2011 – REVISED OCTOBER 2019                                                                                www.ti.com
+
+
+8.2.3 Application Curves
+
+
+
+
+ Conditions:                                                      Conditions:
+ Input Voltage = 48 V DC, Load Current = 5 A                      Input Voltage = 48 V DC,
+ Traces:                                                          Load Current = 10 A
+ Top Trace: Gate of Low-Side eGaN FET, Volt/div = 2 V             Traces:
+ Bottom Trace: LI of LM5113, Volt/div = 5 V                       Trace: Switch-Node Voltage, Volts/div = 20 V
+ Bandwidth Limit = 600 MHz                                        Bandwidth Limit = 600 MHz
+ Horizontal Resolution = 0.2 µs/div                               Horizontal Resolution = 50 ns/div
+              Figure 22. Low-Side Driver Input and Output                             Figure 23. Switch-Node Voltage
+
+
+
+9 Power Supply Recommendations
+The recommended bias supply voltage range for LM5113 is from 4.5 V to 5.5 V. The lower end of this range is
+governed by the internal undervoltage lockout (UVLO) protection feature of the VDD supply circuit. The upper
+end of this range is driven by the 7-V absolute maximum voltage rating of the VDD or the GaN transistor gate
+breakdown voltage limit, whichever is lower. TI recommends keeping a proper margin to allow for transient
+voltage spikes.
+The UVLO protection feature also involves a hysteresis function. This means that once the device is operating in
+normal mode, if the VDD voltage drops, the device continues to operate in normal mode as far as the voltage
+drop do not exceeds the hysteresis specification, VDDH. If the voltage drop is more than hysteresis specification,
+the device shuts down. Therefore, while operating at or near the 4.5-V range, the voltage ripple on the auxiliary
+power supply output should be smaller than the hysteresis specification of LM5113 to avoid triggering device
+shutdown.
+A local bypass capacitor should be placed between the VDD and VSS pins. And this capacitor should be located
+as close to the device as possible. A low-ESR, ceramic surface mount capacitor is recommended. TI
+recommends using 2 capacitors across VDD and GND: a 100-nF ceramic surface-mount capacitor for high
+frequency filtering placed very close to VDD and GND pin, and another surface-mount capacitor, 220-nF to 10-
+μF, for IC bias requirements.
+
+
+
+
+18     Submit Documentation Feedback                                               Copyright © 2011–2019, Texas Instruments Incorporated
+
+                                                   Product Folder Links: LM5113
+                                                                                                                        LM5113
+www.ti.com                                                                             SNVS725I – JUNE 2011 – REVISED OCTOBER 2019
+
+
+10 Layout
+
+10.1 Layout Guidelines
+Small gate capacitance and miller capacitance enable enhancement mode GaN FETs to operate with fast
+switching speed. The induced high dv/dt and di/dt, coupled with a low gate threshold voltage and limited
+headroom of enhancement mode GaN FETs gate voltage, make the circuit layout crucial to the optimum
+performance. Following are some hints.
+ 1. The first priority in designing the layout of the driver is to confine the high peak currents that charge and
+    discharge the GaN FETs gate into a minimal physical area. This will decrease the loop inductance and
+    minimize noise issues on the gate terminal of the GaN FETs. The GaN FETs should be placed close to the
+    driver.
+ 2. The second high current path includes the bootstrap capacitor, the local ground referenced VDD bypass
+    capacitor and low-side GaN FET. The bootstrap capacitor is recharged on a cycle-by-cycle basis through the
+    bootstrap diode from the ground referenced VDD capacitor. The recharging occurs in a short time interval
+    and involves high peak current. Minimizing this loop length and area on the circuit board is important to
+    ensure reliable operation.
+ 3. The parasitic inductance in series with the source of the high-side FET and the low-side FET can impose
+    excessive negative voltage transients on the driver. TI recommends connecting the HS pin and VSS pin to
+    the respective source of the high-side and low-side transistors with a short and low-inductance path.
+ 4. The parasitic source inductance, along with the gate capacitor and the driver pulldown path, can form a LCR
+    resonant tank, resulting in gate voltage oscillations. An optional resistor or ferrite bead can be used to damp
+    the ringing.
+ 5. Low ESR/ESL capacitors must be connected close to the IC, between VDD and VSS pins and between the
+    HB and HS pins to support the high peak current being drawn from VDD during turnon of the FETs. Keeping
+    bullet #1 (minimized GaN FETs gate driver loop) as the first priority, it is also desirable to place the VDD
+    decoupling capacitor and the HB to HS bootstrap capacitor on the same side of the printed-circuit board as
+    the driver. The inductance of vias can impose excessive ringing on the IC pins.
+ 6. To prevent excessive ringing on the input power bus, good decoupling practices are required by placing low-
+    ESR ceramic capacitors adjacent to the GaN FETs.
+The following figures show recommended layout patterns for WSON-10 package and DSBGA package,
+respectively. Two cases are considered: (1) Without any gate resistors; (2) With an optional turnon gate resistor.
+It should be noted that 0402 DSBGA package is assumed for the passive components in the drawings. For
+information on DSBGA package assembly, refer to Related Documentation.
+spacer
+
+
+
+
+Copyright © 2011–2019, Texas Instruments Incorporated                                      Submit Documentation Feedback       19
+                                                        Product Folder Links: LM5113
+LM5113
+SNVS725I – JUNE 2011 – REVISED OCTOBER 2019                                                                                                                                                         www.ti.com
+
+
+10.2 Layout Examples
+              Bootstrap                                                                                       Bootstrap
+              Capacitor                                                                                       Capacitor
+                                                                                                                             HOL       HOH
+                                                                                                                                                                             HO
+                                                                                                                                                                                    To Hi-Side FET
+             HS                                                     HO                                           HS                                                          HS
+                                            HB                                                                                                      HB
+
+                                                      VDD 1                                                                                                     VDD 1
+                                                                           To Hi-Side FET
+                                                                     HS
+             5         4      3             2                                                                       5        4        3             2
+
+                                                                    Bypass                                                                                               Bypass
+                                                                    Capacitor                                                                                            Capacitor
+
+
+
+
+             6                              9         10                                                            6        7                      9           10
+
+                                                                                                                                      8 VSS
+                       7
+             HI        LI     8 VSS         LOL       LOH            LO                                             HI       LI
+                                                                          To Low-Side FET
+                                                                    GND
+                                                                                                                                                    LOL         LOH          LO
+                                                                                                                                                                                     To Low-Side FET
+                                                                                                                                                                         GND
+
+     Figure 24. WSON-10 Without Gate Resistors                                                                   Figure 25. WSON-10 With HOH
+                                                                                                                    and LOH Gate Resistors
+                  Bootstrap                                                                                              Bootstrap
+                  Capacitor                                                                                              Capacitor
+                                                               HO                                                                                                       HO
+                                                                    To Hi-Side FET
+                                                               HS                                                                                                                 To Hi-Side FET
+                                                                                                                                                                        HS
+
+                  D     HS   HB       HOH     HOL                                                                        D     HS     HB      HOH       HOL
+
+
+                  C    VDD                    HS                                                                         C    VDD                       HS
+
+
+                  B     HI                   LOH                                                                         B     HI                     LOH
+
+
+                  A     LI   VDD      VSS     LOL                                                                        A       LI   VDD     VSS         LOL
+
+
+
+                        4    3        2           1                                                                            4      3       2           1
+                                                               LO                                               Bypass
+                                                                    To Low-Side FET                           Capacitor                                                 LO
+                        Bypass                                GND                                                                                                       GND       To Low-Side FET
+                      Capacitor
+
+      Figure 26. DSBGA Without Gate Resistors                                                                        Figure 27. DSBGA With HOH
+                                                                                                                       and LOH Gate Resistors
+
+
+
+
+20     Submit Documentation Feedback                                                                                           Copyright © 2011–2019, Texas Instruments Incorporated
+
+                                                                                     Product Folder Links: LM5113
+                                                                                                                                LM5113
+www.ti.com                                                                                  SNVS725I – JUNE 2011 – REVISED OCTOBER 2019
+
+
+11 Device and Documentation Support
+
+11.1 Documentation Support
+11.1.1 Related Documentation
+For related documentation see the following:
+• Texas Instruments, AN-1112 DSBGA Wafer Level Chip Scale Package Application Report
+• Texas Instruments, AN-2149 LM5113 Evaluation Board Application Report
+
+11.2 Support Resources
+TI E2E™ support forums are an engineer's go-to source for fast, verified answers and design help — straight
+from the experts. Search existing answers or ask your own question to get the quick design help you need.
+Linked content is provided "AS IS" by the respective contributors. They do not constitute TI specifications and do
+not necessarily reflect TI's views; see TI's Terms of Use.
+
+11.3 Trademarks
+E2E is a trademark of Texas Instruments.
+All other trademarks are the property of their respective owners.
+11.4 Electrostatic Discharge Caution
+          These devices have limited built-in ESD protection. The leads should be shorted together or the device placed in conductive foam
+          during storage or handling to prevent electrostatic damage to the MOS gates.
+
+
+11.5 Glossary
+SLYZ022 — TI Glossary.
+   This glossary lists and explains terms, acronyms, and definitions.
+
+12 Mechanical, Packaging, and Orderable Information
+The following pages include mechanical, packaging, and orderable information. This information is the most
+current data available for the designated devices. This data is subject to change without notice and revision of
+this document. For browser-based versions of this datasheet, refer to the left-hand navigation.
+
+
+
+
+Copyright © 2011–2019, Texas Instruments Incorporated                                            Submit Documentation Feedback         21
+                                                        Product Folder Links: LM5113
+                                                                                                                                                                     PACKAGE OPTION ADDENDUM
+
+       www.ti.com                                                                                                                                                                                                   15-Aug-2026
+
+
+
+
+PACKAGING INFORMATION
+
+       Orderable part number          Status     Material type      Package | Pins      Package qty | Carrier       RoHS             Lead finish/               MSL rating/          Op temp (°C)               Part marking
+                                        (1)            (2)                                                            (3)            Ball material              Peak reflow                                           (6)
+                                                                                                                                          (4)                       (5)
+
+          LM5113SD/NOPB               NRND        Production       WSON (DPR) | 10       1000 | SMALL T&R            Yes                  SN             Level-1-260C-UNLIM            -40 to 125                   L5113
+         LM5113SD/NOPB.A              NRND        Production       WSON (DPR) | 10       1000 | SMALL T&R            Yes                  SN             Level-1-260C-UNLIM            -40 to 125                   L5113
+         LM5113SDE/NOPB               NRND        Production       WSON (DPR) | 10        250 | SMALL T&R            Yes                  SN             Level-1-260C-UNLIM            -40 to 125                   L5113
+        LM5113SDE/NOPB.A              NRND        Production       WSON (DPR) | 10        250 | SMALL T&R            Yes                  SN             Level-1-260C-UNLIM            -40 to 125                   L5113
+         LM5113SDX/NOPB               NRND        Production       WSON (DPR) | 10       4500 | LARGE T&R            Yes                  SN             Level-1-260C-UNLIM            -40 to 125                   L5113
+        LM5113SDX/NOPB.A              NRND        Production       WSON (DPR) | 10       4500 | LARGE T&R            Yes                  SN             Level-1-260C-UNLIM            -40 to 125                   L5113
+         LM5113TME/NOPB               NRND        Production       DSBGA (YFX) | 12       250 | SMALL T&R            Yes               SNAGCU            Level-1-260C-UNLIM            -40 to 125                    5113
+        LM5113TME/NOPB.A              NRND        Production       DSBGA (YFX) | 12       250 | SMALL T&R            Yes               SNAGCU            Level-1-260C-UNLIM            -40 to 125                    5113
+         LM5113TMX/NOPB               NRND        Production       DSBGA (YFX) | 12      3000 | LARGE T&R            Yes               SNAGCU            Level-1-260C-UNLIM            -40 to 125                    5113
+        LM5113TMX/NOPB.A              NRND        Production       DSBGA (YFX) | 12      3000 | LARGE T&R            Yes               SNAGCU            Level-1-260C-UNLIM            -40 to 125                    5113
+
+(1)
+      Status: For more details on status, see our product life cycle.
+
+(2)
+   Material type: When designated, preproduction parts are prototypes/experimental devices, and are not yet approved or released for full production. Testing and final process, including without limitation quality assurance,
+reliability performance testing, and/or process qualification, may not yet be complete, and this item is subject to further changes or possible discontinuation. If available for ordering, purchases will be subject to an additional
+waiver at checkout, and are intended for early internal evaluation purposes only. These items are sold without warranties of any kind.
+
+(3)
+      RoHS values: Yes, No, RoHS Exempt. See the TI RoHS Statement for additional information and value definition.
+
+(4)
+   Lead finish/Ball material: Parts may have multiple material finish options. Finish options are separated by a vertical ruled line. Lead finish/Ball material values may wrap to two lines if the finish value exceeds the maximum
+column width.
+
+(5)
+  MSL rating/Peak reflow: The moisture sensitivity level ratings and peak solder (reflow) temperatures. In the event that a part has multiple moisture sensitivity ratings, only the lowest level per JEDEC standards is shown.
+Refer to the shipping label for the actual reflow temperature that will be used to mount the part to the printed circuit board.
+
+(6)
+      Part marking: There may be an additional marking, which relates to the logo, the lot trace code information, or the environmental category of the part.
+
+Multiple part markings will be inside parentheses. Only one part marking contained in parentheses and separated by a "~" will appear on a part. If a line is indented then it is a continuation of the previous line and the two
+combined represent the entire part marking for that device.
+
+Important Information and Disclaimer:The information provided on this page represents TI's knowledge and belief as of the date that it is provided. TI bases its knowledge and belief on information provided by third parties, and
+makes no representation or warranty as to the accuracy of such information. Efforts are underway to better integrate information from third parties. TI has taken and continues to take reasonable steps to provide representative
+
+
+                                                                                                          Addendum-Page 1
+                                                                                                                                                                      PACKAGE OPTION ADDENDUM
+
+    www.ti.com                                                                                                                                                                                           15-Aug-2026
+
+
+
+
+and accurate information but may not have conducted destructive testing or chemical analysis on incoming materials and chemicals. TI and TI suppliers consider certain information to be proprietary, and thus CAS numbers
+and other limited information may not be available for release.
+
+In no event shall TI's liability arising out of such information exceed the total purchase price of the TI part(s) at issue in this document sold by TI to Customer on an annual basis.
+
+
+OTHER QUALIFIED VERSIONS OF LM5113 :
+
+• Automotive : LM5113-Q1
+
+NOTE: Qualified Version Definitions:
+
+        • Automotive - Q100 devices qualified for high-reliability automotive applications targeting zero defects
+
+
+
+
+                                                                                                          Addendum-Page 2
+                                                                               PACKAGE MATERIALS INFORMATION
+
+www.ti.com                                                                                                                                          31-Jul-2025
+
+
+
+TAPE AND REEL INFORMATION
+
+       REEL DIMENSIONS                                                                      TAPE DIMENSIONS
+                                                                                       K0         P1
+
+
+
+                                                                                                                         B0 W
+                                        Reel
+                                      Diameter
+                                                                                    Cavity             A0
+                                                                A0   Dimension designed to accommodate the component width
+                                                                B0   Dimension designed to accommodate the component length
+                                                                K0   Dimension designed to accommodate the component thickness
+                                                                W    Overall width of the carrier tape
+                                                                P1   Pitch between successive cavity centers
+
+
+                                       Reel Width (W1)
+                              QUADRANT ASSIGNMENTS FOR PIN 1 ORIENTATION IN TAPE
+
+                                                                                                        Sprocket Holes
+
+
+                                                 Q1        Q2          Q1    Q2
+
+                                                 Q3        Q4          Q3    Q4                    User Direction of Feed
+
+
+
+                                                            Pocket Quadrants
+
+
+*All dimensions are nominal
+             Device           Package Package Pins              SPQ        Reel   Reel   A0                    B0         K0     P1     W     Pin1
+                               Type Drawing                              Diameter Width (mm)                  (mm)       (mm)   (mm)   (mm) Quadrant
+                                                                           (mm) W1 (mm)
+    LM5113SD/NOPB             WSON      DPR           10        1000        177.8        12.4          4.3     4.3       1.3    8.0    12.0    Q1
+   LM5113SDE/NOPB             WSON      DPR           10         250        177.8        12.4          4.3     4.3       1.3    8.0    12.0    Q1
+   LM5113SDX/NOPB             WSON      DPR           10        4500        330.0        12.4          4.3     4.3       1.3    8.0    12.0    Q1
+   LM5113TME/NOPB             DSBGA      YFX          12         250        178.0           8.4        1.85   2.01       0.76   4.0    8.0     Q1
+   LM5113TMX/NOPB             DSBGA      YFX          12        3000        178.0           8.4        1.85   2.01       0.76   4.0    8.0     Q1
+
+
+
+
+                                                                       Pack Materials-Page 1
+                                                                PACKAGE MATERIALS INFORMATION
+
+www.ti.com                                                                                                              31-Jul-2025
+
+
+
+ TAPE AND REEL BOX DIMENSIONS
+
+
+
+
+                                                               Width (mm)
+                                                                              H
+
+
+
+
+                      W                                   L
+
+
+
+
+*All dimensions are nominal
+             Device           Package Type   Package Drawing   Pins         SPQ    Length (mm)   Width (mm)   Height (mm)
+     LM5113SD/NOPB               WSON             DPR           10          1000      208.0        191.0         35.0
+    LM5113SDE/NOPB               WSON             DPR           10          250       208.0        191.0         35.0
+    LM5113SDX/NOPB               WSON             DPR           10          4500      367.0        367.0         35.0
+    LM5113TME/NOPB              DSBGA             YFX           12          250       208.0        191.0         35.0
+    LM5113TMX/NOPB              DSBGA             YFX           12          3000      208.0        191.0         35.0
+
+
+
+
+                                                        Pack Materials-Page 2
+                                                                                                              PACKAGE OUTLINE
+YFX0012                                                           SCALE 8.000
+                                                                                                 DSBGA - 0.675 mm max height
+                                                                                                                     DIE SIZE BALL GRID ARRAY
+
+
+
+
+                                    B                       E                                A
+
+
+
+
+                               BALL A1
+                              CORNER
+
+
+                                                                                             D
+
+
+
+
+                            0.675 MAX                                                            C
+
+                                                                                                     SEATING PLANE
+
+                                                                                                     0.05 C
+                                 0.205
+                                 0.165
+
+                                                          1.2 TYP
+
+                                                           SYMM
+
+
+                                           D
+
+
+
+
+                                           C
+                                                                                       SYMM
+                          1.2 TYP
+                                                                                                     D: Max = 1.905 mm, Min =1.845 mm
+                                           B
+                                0.4 TYP                                                              E: Max = 1.756 mm, Min =1.695 mm
+                                           A
+
+                                               1      2           3                4
+                                    0.28
+                              12X
+                                    0.25
+                                                                0.4 TYP
+                         0.015    C A B
+
+
+
+                                                                                                                             4215094/B 08/2022
+
+NOTES:
+
+1. All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+   per ASME Y14.5M.
+2. This drawing is subject to change without notice.
+
+
+
+
+                                                                                www.ti.com
+                                                                                 EXAMPLE BOARD LAYOUT
+YFX0012                                                                               DSBGA - 0.675 mm max height
+                                                                                                           DIE SIZE BALL GRID ARRAY
+
+
+
+
+                                                    (0.4) TYP
+                      12X ( 0.225)
+                                                   1            2          3           4
+
+                                             A
+
+                                 (0.4) TYP
+
+
+                                             B
+                                                                                           SYMM
+
+
+                                             C
+
+
+
+
+                                             D
+
+                                                                    SYMM
+
+
+
+
+                                                       LAND PATTERN EXAMPLE
+                                                         EXPOSED METAL SHOWN
+                                                              SCALE: 40X
+
+
+
+
+                                                  0.05 MAX                 0.05 MIN                   METAL UNDER
+                 ( 0.225)                                                                             SOLDER MASK
+                  METAL
+
+
+                                                 EXPOSED                                              ( 0.225)
+            SOLDER MASK                                                 EXPOSED                       SOLDER MASK
+                OPENING                          METAL                    METAL                       OPENING
+                                                                                      SOLDER MASK
+                            NON-SOLDER MASK                                             DEFINED
+                                DEFINED
+                              (PREFERRED)
+
+                                                       SOLDER MASK DETAILS
+                                                             NOT TO SCALE
+
+                                                                                                                   4215094/B 08/2022
+
+NOTES: (continued)
+
+3. Final dimensions may vary due to manufacturing tolerance considerations and also routing constraints.
+   See Texas Instruments Literature No. SNVA009 (www.ti.com/lit/snva009).
+
+
+
+
+                                                                    www.ti.com
+                                                                                 EXAMPLE STENCIL DESIGN
+YFX0012                                                                              DSBGA - 0.675 mm max height
+                                                                                                        DIE SIZE BALL GRID ARRAY
+
+
+
+
+                                                    (0.4) TYP
+                                                                                       (R0.05) TYP
+                            12X ( 0.25)
+
+                                                   1            2          3            4
+
+
+                                            A
+
+                                (0.4) TYP
+
+
+                                            B
+                                                                                             SYMM
+
+
+
+                                            C
+
+
+                                 METAL
+                                   TYP
+                                            D
+
+                                                                    SYMM
+
+
+                                                       SOLDER PASTE EXAMPLE
+                                                    BASED ON 0.1 mm THICK STENCIL
+                                                             SCALE: 40X
+
+
+
+
+                                                                                                                4215094/B 08/2022
+
+NOTES: (continued)
+
+4. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release.
+
+
+
+
+                                                                    www.ti.com
+                                                                                                               PACKAGE OUTLINE
+DPR0010A                                                               SCALE 3.000
+                                                                                                         WSON - 0.8 mm max height
+                                                                                                                PLASTIC SMALL OUTLINE - NO LEAD
+
+
+
+                                                      4.1                                 A
+                                   B
+                                                      3.9
+
+
+
+
+                                                                                                                                              (0.2)
+
+                                                                                          4.1
+            PIN 1 INDEX AREA                                                              3.9          FULL R
+
+
+
+
+                                                                                                                BOTTOM VIEW         SIDE VIEW
+
+                                                                                                                       ALTERNATIVE LEAD
+                                                                                                                         20.000
+
+
+
+
+                                                                                                                            DETAIL
+
+                          0.8
+                          0.7
+                                                                                                 C
+
+                                                                                                       SEATING PLANE
+                            0.05
+                            0.00                                                                      0.08 C
+
+
+
+                   EXPOSED
+                THERMAL PAD                         2.6 0.1                                                                       (0.1) TYP
+                                                                                           SEE ALTERNATIVE
+                                                                                           LEAD DETAIL
+                                       5                                             6
+
+
+
+
+                    2X
+                    3.2                                     11
+                                                                                           3 0.1
+
+
+
+                           8X 0.8
+
+                                       1
+                                                                                     10
+                                                                                                      0.35
+                                                                                                10X
+                           PIN 1 ID                              0.5                                  0.25
+                                                             10X
+                                                                 0.3                                   0.1     C A B
+                                                                                                       0.05     C
+                                                                                                                                  4218856/B 01/2021
+
+NOTES:
+
+1. All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+   per ASME Y14.5M.
+2. This drawing is subject to change without notice.
+3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance.
+
+
+
+
+                                                                       www.ti.com
+                                                                                    EXAMPLE BOARD LAYOUT
+DPR0010A                                                                                      WSON - 0.8 mm max height
+                                                                                                     PLASTIC SMALL OUTLINE - NO LEAD
+
+
+
+
+                                                                   (2.6)
+
+                              10X (0.6)                           SYMM
+
+
+                                          1                                                     10
+
+                          10X (0.3)
+
+                                                                                                     (1.25)
+
+                                SYMM                                  11
+                                                                                                              (3)
+
+
+
+
+                               8X (0.8)
+
+                                                                                                6
+                                              5
+                                                  ( 0.2) VIA               (1.05)
+                       (R0.05) TYP                      TYP
+
+                                                                   (3.8)
+
+
+                                                    LAND PATTERN EXAMPLE
+                                                        EXPOSED METAL SHOWN
+                                                             SCALE:15X
+
+
+
+
+                                                                                                        0.07 MIN
+                                                  0.07 MAX
+                                                                                                        ALL AROUND
+                                                  ALL AROUND
+
+                       EXPOSED                                                  EXPOSED
+                         METAL                                                    METAL
+
+
+                       SOLDER MASK                     METAL                    METAL UNDER                         SOLDER MASK
+                       OPENING                         EDGE                     SOLDER MASK                         OPENING
+
+                                      NON SOLDER MASK
+                                          DEFINED                                               SOLDER MASK
+                                        (PREFERRED)                                               DEFINED
+
+
+
+                                                            SOLDER MASK DETAILS
+
+
+                                                                                                                         4218856/B 01/2021
+
+NOTES: (continued)
+
+4. This package is designed to be soldered to a thermal pad on the board. For more information, see Texas Instruments literature
+   number SLUA271 (www.ti.com/lit/slua271).
+
+
+
+
+                                                                     www.ti.com
+                                                                                   EXAMPLE STENCIL DESIGN
+DPR0010A                                                                                 WSON - 0.8 mm max height
+                                                                                               PLASTIC SMALL OUTLINE - NO LEAD
+
+
+
+
+                                                                 SYMM
+
+                     10X (0.6)
+                                                METAL                     (0.68)
+                                                TYP
+                                  1                                                                   10
+
+
+                  10X (0.3)
+
+
+
+
+                                                                                                          (0.76)
+                                                                      11                                            SYMM
+
+
+                       8X (0.8)
+
+                                                                                                             4X
+                                                                                                           (1.31)
+
+
+
+                                  5                                                                   6
+
+                 (R0.05) TYP                                                 4X (1.15)
+
+
+                                                                  (3.8)
+
+
+                                                   SOLDER PASTE EXAMPLE
+                                                 BASED ON 0.125 mm THICK STENCIL
+
+                                                       EXPOSED PAD 11:
+                                             77% PRINTED SOLDER COVERAGE BY AREA
+                                                           SCALE:20X
+
+
+
+
+                                                                                                                    4218856/B 01/2021
+NOTES: (continued)
+
+5. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+   design recommendations.
+
+
+
+
+                                                                 www.ti.com
+                                         IMPORTANT NOTICE AND DISCLAIMER
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES (INCLUDING REFERENCE
+DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY INFORMATION, AND OTHER RESOURCES “AS IS”
+AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES, EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY
+IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD
+PARTY INTELLECTUAL PROPERTY RIGHTS.
+These resources are intended for skilled developers designing with TI products. You are solely responsible for (1) selecting the appropriate
+TI products for your application, (2) designing, validating and testing your application, and (3) ensuring your application meets applicable
+standards, and any other safety, security, regulatory or other requirements.
+These resources are subject to change without notice. TI grants you permission to use these resources only for development of an
+application that uses the TI products described in the resource. Other reproduction and display of these resources is prohibited. No license
+is granted to any other TI intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, and you fully
+indemnify TI and its representatives against any claims, damages, costs, losses, and liabilities arising out of your use of these resources.
+TI’s products are provided subject to TI’s Terms of Sale, TI’s General Quality Guidelines, or other applicable terms available either on
+ti.com or provided in conjunction with such TI products. TI’s provision of these resources does not expand or otherwise alter TI’s applicable
+warranties or warranty disclaimers for TI products. Unless TI explicitly designates a product as custom or customer-specified, TI products
+are standard, catalog, general purpose devices.
+TI objects to and rejects any additional or different terms you may propose.
+IMPORTANT NOTICE
+
+                                                Copyright © 2026, Texas Instruments Incorporated
+                                                                Last updated 10/2025
+

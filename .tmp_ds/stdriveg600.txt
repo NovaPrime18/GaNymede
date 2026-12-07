@@ -1,0 +1,1401 @@
+                                                                                                                   STDRIVEG600
+
+                                                                                                                                 Datasheet
+
+                                                       High voltage half-bridge gate driver for GaN transistors
+
+
+
+                                                        Features
+                                                        •     dV/dt immunity ±200 V/ns
+                                                        •     Driver current capability:
+                                                              –     1.3/2.4 A source/sink typ @ 25 °C, 6 V
+                                                              –     5.5/6 A source/sink typ @ 25 °C, 15 V
+                                                        •     Separated turn on and turn off gate driver pins
+                   SO-16                                •     45 ns propagation delay with tight matching
+                                                        •     3.3 V, 5 V TTL/CMOS inputs with hysteresis
+                                                        •     Interlocking function
+                                                        •     UVLO on low-side and high-side sections
+                                                        •     Dedicated pin for shut down functionality
+                                                        •     Over temperature protection
+
+
+                                                        Applications
+                                                        •     High-voltage PFC, DC-DC and DC-AC converters
+                                                        •     Switch-mode power supplies
+                                                        •     UPS systems
+                                                        •     Solar power
+                                                        •     Motor driver for home appliances, factory automation and industrial drives.
+
+
+             Product status link                        Description
+                STDRIVEG600                             The STDRIVEG600 is a single chip half-bridge gate driver for Enhancement mode
+                                                        GaN FETs or N-channel power MOSFET.
+                 Product label
+                                                        The high-side section is designed to stand a voltage up to 600 V and is suitable for
+                                                        designs with bus voltage up to 500 V.
+                                                        The device is designed for driving high-speed GaN and Si FETs thanks to high
+                                                        current capability, short propagation delay and operation with supply voltage down to
+                                                        5 V.
+                                                        The STDRIVEG600 features UVLO protection on both the lower and upper
+                                                        driving sections, preventing the power switches from operating in low efficiency
+                                                        or dangerous conditions, and the interlocking function avoids cross-conduction
+                                                        conditions.
+                                                        The logic inputs are CMOS/TTL compatible down to 3.3 V for easy interfacing with
+                                                        microcontroller and DSP.
+
+
+
+
+DS13548 - Rev 1 - June 2021                                                                                                          www.st.com
+For further information contact your local STMicroelectronics sales office.
+                                                                                        STDRIVEG600
+                                                                                           Block diagram
+
+
+
+
+1                 Block diagram
+
+                                       Figure 1. STDRIVEG600 block diagram
+
+
+                   VCC
+                            VCC UVLO
+                                                                                               BOOT
+
+                                                                         Vbo
+                                                                        UVLO
+                                                                                               HON
+                                                                               Driver
+                    LIN                                                                        HOFF
+                                                        Level Shifter
+
+
+                                            Logic,
+                    HIN                 interlocking,                                          OUT
+                                          overtemp
+
+
+                                                                                               PVCC
+
+
+                  SD/OD                                                                        LON
+                                                        Level Shifter          Driver
+                                                                                               LOFF
+
+                  SGND                                                                         PGND
+
+
+
+
+DS13548 - Rev 1                                                                                 page 2/27
+                                                                                                                        STDRIVEG600
+                                                                                                       Pin description and connection diagram
+
+
+
+
+2                 Pin description and connection diagram
+
+                                                      Figure 2. Pin connection SO-16 (top view)
+
+
+
+
+                                                       LIN            1                     16         BOOT
+                                                SD/OD                 2                     15         HON
+                                                      HIN             3                     14         HOFF
+                                                    VCC               4                     13         OUT
+                                                  PVCC                5                     12         NC
+                                                       NC             6                     11         LON
+                                                 SGND                 7                     10         LOFF
+                                                       NC             8                      9         PGND
+
+                                                                  Table 1. Pin description
+
+                   Pin #     Pin Name   Type                                                Function
+
+                     1         LIN       I     Low-side driver logic input (active high)
+                     2        SD/OD      I     Shut down logic input (active low); open-drain output signals overtemperature protection
+                     3         HIN       I     High-side driver logic input (active high)
+                     4         VCC       P     Logic supply voltage
+                     5        PVCC       P     Low-side driver supply voltage
+                     7        SGND       P     Signal ground
+                     9        PGND       P     Low-side driver ground
+                    10        LOFF       O     Low-side driver sink output
+                    11         LON       O     Low-side driver source output
+                    13         OUT       P     High-side (floating) common voltage
+                    14        HOFF       O     High-side driver sink output
+                    15         HON       O     High-side driver source output
+                    16        BOOT       P     Bootstrap supply voltage
+                  6, 8, 12     NC        -     Not connected
+
+
+
+
+DS13548 - Rev 1                                                                                                                       page 3/27
+                                                                                                                        STDRIVEG600
+                                                                                                                                 Electrical data
+
+
+
+
+3                 Electrical data
+
+
+
+3.1               Absolute maximum ratings
+
+                                                             Table 2. Absolute maximum ratings
+
+                                                                                                             Value(1)
+                         Symbol                                  Parameter                                                               Unit
+                                                                                                   Min.                   Max.
+
+                  VCC                 Logic supply voltage                                         -0.3                    21              V
+
+                  VPG (2)             Low-side driver supply voltage                               -0.3                    21              V
+
+                  VCC-PGND            Logic supply vs. Low-side driver ground                      -0.3                    21              V
+                  PVCC                Low-side driver supply vs. logic ground                      -0.3                    21              V
+                  PGND                Low-side driver ground vs. logic ground                       -21                    21              V
+
+                  VBO    (3)
+                                      High-side supply voltage                                     -0.3                    21              V
+
+                  BOOT                Bootstrap voltage                                            -0.3                   620              V
+                  VHS                 High-side gate output voltage (HON, HOFF)                  OUT - 0.3          BOOT + 0.3             V
+
+                  VLS                 Low-side gate output voltage (LON, LOFF)                 PGND - 0.3           PVCC + 0.3             V
+
+                  Vi                  Logic input pins voltage (LIN, HIN, SD/OD)                   -0.3                    21              V
+
+                  dVOUT/dt            Output slew rate (4)                                           -                    200            V/ns
+
+                  TJ                  Junction temperature                                          -40                   150             °C
+
+                  Tstg                Storage temperature                                           -55                   150             °C
+
+                  ESD                 Human body model                                                       1750(5)                       V
+
+                  1. Each voltage referred to SGND unless otherwise specified
+                  2. VPG = PVCC - PGND
+                  3. VBO = BOOT - OUT
+                  4. See Figure 15
+                  5. High voltage pins 13 to 16 vs. SGND have HBM 1250 V ratings conforming to ANSI/ESDA/JEDEC JS-001-2014
+
+
+
+3.2               Thermal data
+
+                                                                       Table 3. Thermal data
+
+                         Symbol                                           Parameter                                     Value          Unit
+
+                          Rth (JA)     Thermal resistance junction to ambient (1)                                        80            °C/W
+
+                         Rth(JCtop)    Thermal resistance junction to case top (2)                                       34            °C/W
+
+                  1. JEDEC JESD51-3 1s board, still air.
+                  2. JEDEC JESD51-12 cold plate
+
+
+
+
+DS13548 - Rev 1                                                                                                                        page 4/27
+                                                                                                                STDRIVEG600
+                                                                                                   Recommended operating conditions
+
+
+
+
+3.3               Recommended operating conditions
+
+                                                       Table 4. Recommended operating conditions
+
+                                                                                                                  Value (1)
+                      Symbol             Pin                        Parameter               Test conditions                         Unit
+                                                                                                               Min.      Max.
+
+                        VCC             4 vs. 7    Logic Supply voltage                            -           4.75       20          V
+
+                        VPG    (2)
+                                        5 vs. 9    Low-side driver supply voltage                  -           4.75       20          V
+
+                    VCC-PGND            4 vs. 9    Logic supply vs. LS driver ground               -             0        20          V
+                     VCC-PVCC           4 vs. 5    Logic supply vs. LS driver supply               -            -3            3       V
+                       PVCC             5 vs. 7    Low-side supply pin                             -             3        20          V
+                       PGND             9 vs. 7    Low-side driver ground                          -            -5            5       V
+
+                       VBO     (3)
+                                      16 vs. 13    Floating supply voltage                         -           4.4        20          V
+
+                        OUT            13 vs. 7    DC output voltage                               -          -15 (4)    520          V
+
+                       BOOT            16 vs. 7    Bootstrap voltage                               -          0 (5)(6)   530          V
+
+                          Vi            1,2,3      Logic input voltage                             -             0        20          V
+
+                         fsw               -       Switching frequency(7)                          -             -            1     MHz
+
+                         TJ                -       Junction temperature                            -           -40       125         °C
+
+                  1. Each voltage referred to SGND unless otherwise specified
+                  2. VPG = PVCC - PGND
+                  3. VBO = BOOT - OUT
+                  4. VCC = 5 V, VBO = 20 V
+                  5. BOOT must be ≥ 5 V to propagate high-side commands. Refer to Section 5.4.2
+                  6. Actual limit could be limited by bootstrap diode dissipation
+                  7. Actual limit depends on power dissipation constraints.
+
+
+
+
+DS13548 - Rev 1                                                                                                                   page 5/27
+                                                                                                                     STDRIVEG600
+                                                                                                                  Electrical characteristics
+
+
+
+
+4                 Electrical characteristics
+
+
+
+4.1               Electrical characteristics
+                  (VCC = PVCC = 6 V, PGND = SGND, VBO = 6 V; LON = LOFF, HON = HOFF; TJ = +25 °C, unless otherwise
+                  specified)
+
+
+                                                           Table 5. Electrical characteristics
+
+                   Symbol     Pin                  Parameter                                 Test condition        Min. Typ. Max. Unit
+
+                                                                      Logic section supply
+                   VCCthON             VCC UV turn ON threshold                                       -             4.2   4.5    4.75      V
+
+                  VCCthOFF             VCC UV turn OFF threshold                                      -             3.9   4.2    4.5       V
+
+                   VCChys              VCC UV hysteresis                                              -             0.2   0.3    0.45      V
+
+                                       VCC Undervoltage quiescent supply
+                   IQVCCU                                                VCC = PVCC = 3.8 V                          -    320    410      μA
+                                       current
+                                                                               SD/OD = LIN = 5 V;
+                               4
+                    IQVCC              VCC quiescent supply current            HIN = 0 V;                            -    680    900      μA
+                                                                               OUT = 6 V
+                                                                               SD/OD = 5 V;
+                                                                               fSW = 500 kHz;
+                    ISVCC              VCC switching supply current                                                  -    800     -       μA
+                                                                               LIN = not HIN;
+                                                                               OUT = 6 V
+
+                                                               Low-side driver section supply (1)
+                                                                               SD/OD = LIN = 5 V;
+                   IQPVCC              PVCC quiescent current                                                        -    75     120      μA
+                                                                               HIN = 0 V
+                               5
+                                                                               fSW = 500kHz;
+                   ISPVCC              PVCC switching supply current                                                 -    390     -       μA
+                                                                               No load (2)
+
+                                                               High-side floating section supply(3)
+                   VBOthON             VBO UV turn ON threshold                                       -             3.6   4.0    4.4       V
+
+                  VBOthOFF             VBO UV turn OFF threshold                                      -             3.4   3.7    4.0       V
+
+                   VBOhys              VBO UV hysteresis                                              -             0.1   0.3    0.5       V
+
+                    IQBOU    16 - 13   Undervoltage VBO quiescent current VCC = PVCC = VBO = 3.4 V                   -    140    200      μA
+
+                                                                               SD/OD = HIN = 5 V;
+                    IQBO               VBO quiescent current                   LIN = 0 V;                            -    160    210      μA
+                                                                               OUT = 6 V
+                                                                               fSW = 500 kHz;
+                    ISBO        -      BOOT switching supply current           No load;                              -    1100    -       μA
+                                                                               OUT = 20 V (2)
+                             13, 14                                            HON = HOFF = OUT = BOOT = 600 V;
+                     ILK               High voltage leakage current                                                  -     -     11       μA
+                             15, 16                                            LIN = 0 V
+                                                                      Bootstrap structure
+
+
+
+
+DS13548 - Rev 1                                                                                                                       page 6/27
+                                                                                                                  STDRIVEG600
+                                                                                                               Electrical characteristics
+
+
+
+
+                  Symbol      Pin                   Parameter                                 Test condition    Min. Typ. Max. Unit
+
+                                                                                LIN = SD/OD = 5 V;
+                   RDboot    4 - 16    Bootstrap diode on resistance            HIN = 0 V;                      100    140    170       Ω
+                                                                                OUT = BOOT = 5.5 V
+                                                                     Output driving buffers
+
+                                                                                VPG = VBO = 15 V (2)              4    5.5    7.5
+
+                                       High/low-side source short circuit       VPG = VBO = 6 V                   1    1.3    1.9
+                    ISO      15, 11                                                                                                     A
+                                       current                                  VPG = VBO = 6 V;
+                                                                                                                0.75    -     2.5
+                                                                                TJ = -40 to +125°C (2)
+
+                                                                                VPG = VBO = 15 V (2)             4.5    6      8
+
+                                       High/low-side sink short circuit         VPG = VBO = 6 V                  1.9   2.4     3
+                     ISI     14, 10                                                                                                     A
+                                       current                                  VPG = VBO = 6 V;
+                                                                                                                 1.4    -     3.7
+                                                                                TJ = -40 to +125°C (2)
+
+                                                                                I = 10 mA;
+                                                                                                                 0.9   1.25   1.7
+                                                                                VPG = VBO = 15 V
+
+                                                                                I = 10 mA;
+                                                                                                                 1.3    2     2.4
+                  RDSonON    15, 11    High/low-side source RDSon               VPG = VBO = 6 V                                         Ω
+                                                                                I = 10 mA;
+                                                                                VPG = VBO = 6 V;                  1     -     3.4
+                                                                                TJ   = -40 to +125°C (2)
+
+                                                                                I = 10 mA;
+                                                                                                                0.65   0.9    1.25
+                                                                                VPG = VBO = 15 V
+
+                                                                                I = 10 mA,
+                                                                                                                0.85   1.2    1.55
+                  RDSonOFF   14, 10    High/low-side sink RDSon                 VPG = VBO = 6 V                                         Ω
+                                                                                I = 10 mA;
+                                                                                VPG = VBO = 6 V;                 0.7    -     2.2
+                                                                                TJ   = -40 to +125°C (2)
+
+                  RBLEED     10, 9     LS gate bleeder resistor                                      -           75    100    125      kΩ
+
+                                                                            Logic inputs
+                                                                                TJ = 25 °C                        2    2.17   2.5
+                    Vih                High level logic threshold voltage                                                               V
+                                                                                TJ = -40 to +125°C (2)            -     -     2.7
+
+                             1, 2, 3                                            TJ = 25 °C                       1.1   1.31   1.45
+                     Vil               Low level logic threshold voltage                                                                V
+                                                                                TJ = -40 to +125°C (2)           0.8    -      -
+
+                    Vhyst              Logic input threshold hysteresis                              -           0.7   0.86   1.2       V
+
+                    IINh               LIN, HIN logic “1” input bias current    LIN = HIN = 5 V                  23    33     55       μA
+
+                     IINl     1, 3     LIN, HIN logic “0” input bias current    LIN = HIN = 0 V                   -     -      1       μA
+
+                   RPD_IN              LIN, HIN pull-down resistor                                   -           90    150    220      kΩ
+
+                    ISDh               SD/OD logic “1” input bias current       SD/OD = 5 V                      11    15     20       μA
+
+                    ISDl       2       SD/OD logic “0” input bias current       SD/OD = 0 V                       -     -      1       μA
+
+                  RPD_SD               SD/OD pull-down resistor                                      -          250    330    450      kΩ
+
+
+
+
+DS13548 - Rev 1                                                                                                                    page 7/27
+                                                                                                                    STDRIVEG600
+                                                                                                                 Electrical characteristics
+
+
+
+
+                   Symbol        Pin                   Parameter                               Test condition     Min. Typ. Max. Unit
+
+                     VTSD                 Thermal shutdown unlatch threshold TJ = 25 °C (4)                        0.5   0.75   1.0       V
+
+                                                                                 TJ = 25 °C;
+                   RON_OD                 SD/OD on resistance                                                       8    10     18        Ω
+                                  2                                              SD/OD = 400 mV (4)
+                                                                                 TJ = 25 °C;
+                    IOL_OD                SD/OD low level sink current                                             22    40     50       mA
+                                                                                 SD/OD = 400 mV (4)
+                                                                     Over temperature protection
+                     TTSD         -       Shutdown temperature                   (2)                               150   175    200      °C
+
+                     THYS         -       Temperature hysteresis                 (2)                               17    20     23       °C
+
+                                                                      Dynamic characteristics (5)
+                                 1, 3     High/low-side driver turn-on           OUT = 0 V;
+                      ton                                                                                          30    45     60       ns
+                                          propagation delay
+                              vs. 10=11                                          LIN, HIN: 0 to 3.3 V;
+                                 and      High/low-side driver turn-off          Pulse width > 120 ns;
+                      toff                                                                                         30    45     60       ns
+                                          propagation delay
+                                14=15                                            No load
+                       tr       10=11     Rise time                                                                 -     7      -       ns
+                                                                                 CL = 1 nF
+                       tf       14=15     Fall time                                                                 -     5      -       ns
+
+                                 1, 3                                            OUT = 0 V;
+                              vs. 10=11 Delay matching high/low-side turn-       LIN, HIN: 0 to 3.3 V;
+                      MT                                                                                            -     0     10       ns
+                                 and    on/off(6)                                Pulse width > 120 ns;
+                                14=15                                            No load
+                                  2       High/low-side driver turn-on           OUT = 0 V;
+                     tSDon                                                                                         30    45     60       ns
+                                          propagation delay
+                              vs. 10=11                                          SD/OD: 0 to 3.3 V;
+                                 and      High/low-side driver turn-off          Pulse width > 120 ns;
+                     tSDoff                                                                                        30    45     60       ns
+                                          propagation delay
+                                14=15                                            No load
+
+                  1. VPG = PVCC - PGND
+                  2. Values by characterization data, not tested in production
+                  3. VBO = BOOT - OUT
+                  4. Wafer level test before packaging
+                  5. See Figure 14
+                  6. MT = max (|ton(LON/LOFF) - toff(LON/LOFF)|, |ton(HON/HOFF) - toff(HON/HOFF)|, |toff(LON/LOFF) - ton(HON/HOFF)|,
+                     |toff(HON/HOFF) - ton(LON/LOFF)|)
+
+
+
+
+DS13548 - Rev 1                                                                                                                      page 8/27
+                                                                                                                       STDRIVEG600
+                                                                                                                      Functional description
+
+
+
+
+5                 Functional description
+
+
+
+5.1               Logic inputs
+                  The STDRIVEG600 is a half-bridge gate driver with three logic inputs to control the external high-side and
+                  low-side power transistors.
+                  The device is controlled through following logic inputs:
+                  •    SD/OD: Shut-down input, active low;
+                  •    LIN: low-side driver inputs, active high;
+                  •    HIN: high-side driver inputs, active high.
+
+
+                                             Table 6. Truth table (applicable when the device is not in UVLO)
+
+                                       Inputs                                                       Outputs
+
+                         SD/OD                LIN         HIN                 LON = LOFF                           HON = HOFF
+
+                            L                 X(1)        X(1)                      L                                    L
+
+                            H                   L          L                        L                                    L
+                            H                   L          H                        L                                    H
+                            H                  H           L                        H                                    L
+
+                            H                  H           H                       L(2)                                 L(2)
+
+                  1. X: Don’t care.
+                  2. Interlocking function
+
+                  The logic inputs have internal pull-down resistors. The purpose of these resistors is to set a proper logic level in
+                  case, for example, there is an interruption in the logic lines or the controller outputs are in tri-state conditions.
+                  If logic inputs are left floating, the gate driver outputs are set to low level to turn-off the external power transistors.
+                  The recommended input pulse width to obtain undistorted output pulses (with MT as in Table 5) is 120 ns. Shorter
+                  pulses could be extended up to 120 ns or blanked, if shorter than 30 ns (typ).If all inputs are high, the interlocking
+                  function turns low both outputs.
+
+
+5.2               Supply rails, UVLO protections
+                  The device is supplied by three rails (VCC, PVCC and BOOT).
+                  The VCC pin supplies current to the logic circuit, level-shifters in the low-side section and the integrated bootstrap
+                  diode.
+                  The PVCC pin supplies low-side output buffer. During outputs commutations the average current used to provide
+                  gate charge to the high-side and low-side power switch flow through this pin.
+                  The PVCC pin can be connected either to the same supply voltage of the VCC pin or to a separated voltage
+                  source. In case the same voltage source is used, it is suggested to connect VCC and PVCC pins by means of
+                  a small decoupling resistance. The use of dedicated bypass ceramic capacitors located as close as possible to
+                  each supply pin is highly recommended.
+                  BOOT supplies high-side output buffer through a bootstrap capacitor connected to the OUT pin.
+                  The VCC and BOOT supplies are monitored by undervoltage lockout protection (UVLO) to prevent power switch
+                  conduction in dissipative condition due to low VGS.
+
+
+
+5.2.1             VCC UVLO protection
+                  Undervoltage protection is available on VCC to GND supply pins, with dedicated circuitry. A hysteresis sets the
+                  respective turn-off threshold.
+
+
+
+
+DS13548 - Rev 1                                                                                                                     page 9/27
+                                                                                                                  STDRIVEG600
+                                                                                                         Supply rails, UVLO protections
+
+
+
+                  When VCC voltage falls below the VCCthOFF threshold, all the outputs are switched low, both LON/LOFF and
+                  HON/HOFF.
+                  When VCC voltage reaches the VCCthON threshold, the device returns to normal operation and sets:
+                  •     LON/LOFF output according to actual input pin status;
+                  •     HON/HOFF output according to actual input pin status if BOOT-OUT (VBO) is not in UVLO.
+
+                  Figure 4 shows device behavior while VBO is not in UVLO.
+
+                                                          Figure 3. VCC UVLO and LON, LOFF
+
+                                                                                                                              VCCthON
+                                                                                                                              VCCthOFF
+
+                  VCC = PVCC                                                                                                  0V
+                                               VCC rise
+                                                                                              UVLO VCC
+
+
+
+
+                              LIN                                                                                             0V
+
+
+
+
+                      LON=LOFF                                                                                                0V
+
+                                                          Figure 4. VCC UVLO and HON, HOFF
+
+                                                                                                                              VCCthON
+                                                                                                                              VCCthOFF
+
+                  VCC = PVCC                                                                                                  0V
+                                               VCC rise
+                                                                                              UVLO VCC
+
+
+
+
+                              HIN                                                                                             0V
+
+
+
+
+                      HON=HOFF                                                                                                0V
+
+
+5.2.2             VBO UVLO protection
+                  Undervoltage protection is available on the bootstrap section between BOOT to OUT supply pins (VBO). A
+                  hysteresis sets the turn-off threshold.
+                  When VBO voltage goes below VBOthOFF threshold, the HON/HOFF output is switched low. When VBO voltage
+                  reaches the VBOthON threshold, the device returns to normal operation and the output remains low until the next
+                  HIN input pin transition or VCC UVLO exit.
+
+
+
+
+DS13548 - Rev 1                                                                                                              page 10/27
+                                                                                                                STDRIVEG600
+                                                                                                                   Thermal shutdown
+
+
+
+                                                                Figure 5. VBO UVLO
+
+                                                                                                                            VCCthON
+                                                                                                                            VCCthOFF
+
+                           VCC                                                                                              0V
+
+
+
+                                                                                                                            VBOthON
+                                                                                                                            VBOthOFF
+                            VBO
+                                                                                                                            0V
+                                                                                           UVLO VBO
+                                              VBO rise
+
+
+
+
+                             HIN                                                                                            0V
+
+
+
+
+                  HON=HOFF                                                                                                  0V
+
+
+
+
+5.3               Thermal shutdown
+                  The STDRIVEG600 has a thermal shutdown protection feature.
+                  When junction temperature reaches the TTSD temperature threshold, the device turns low both driver outputs to
+                  leave the half-bridge in 3-state and signaling the state forcing SD/OD pin low.
+                  The SD/OD pin is released when junction temperature is below 'TTSD-THYS' and SD/OD is below VTSD.
+                  The STDRIVEG600 driver outputs are driven again according to inputs when SD/OD rise above Vih.
+                  The thermal smart shutdown system gives the possibility to further increase the disable time after the
+                  overtemperature event adding the COD capacitor.
+                  Adding COD enables to increase the disable time up to very large values without delaying the protection
+                  intervention time.
+                  The RC time constant tuned by COD and ROD_ext determine the additional disable time t2.
+
+
+
+
+DS13548 - Rev 1                                                                                                             page 11/27
+                                                                                                                                   STDRIVEG600
+                                                                                                      OUT below ground ruggedness and    operation
+
+
+
+                                                  Figure 6. Thermal Shutdown timing waveform
+
+                                       TTSD
+                                                   TJ
+
+                                 TTSD - T HYS
+
+
+
+
+                                                                               Fast shut down
+                                 LON/LOFF                                      the driver outputs are switched off
+                                 HON/HOFF                                      immediately after overtemperature
+
+
+
+
+                                      SD/OD
+
+
+                                                     Vih
+                                                   VTSD
+                                                   0V
+                                                              1
+                                    OD gate                                                                                2
+                                   (internal)
+                                                                       t1                                          t2
+
+                                                                                  disable time
+
+
+
+
+                                                            THERMAL SHUTDOWN CIRCUIT
+
+                                                                      VPU
+
+                                                                            ROD_ext
+
+                                                          FROM / TO          SD/OD
+                                                        CONTROLLER
+                                                                                                                         THERMAL
+                                                                                                                        SHUTDOWN
+                                                                            COD                RPD_SD RON_OD              LOGIC
+
+
+
+
+5.4               OUT below ground ruggedness and operation
+                  The STDRIVEG600 is a half-bridge gate driver with a high current capability to target high frequency and high
+                  current applications.
+                  Any half-bridge inverter inherently includes some inductive parasites in the power loop that generates positive and
+                  negative output voltage spikes during power switch commutations, due to dI/dt.
+                  These spikes could be detrimental for inverter EMI, efficiency, power switch operation and application design
+                  margin, so spikes shall be minimized to achieve best performance and inverter ruggedness.
+                  Overall spike level is generally minimized first by carefully designing PCB and secondly by tuning switching
+                  speed.
+                  However, low switching speed generally decrease inverter efficiency: a tradeoff between EMI and efficiency is
+                  necessary, and some spikes could still be present.
+                  A very common phenomenon observed and analyzed in the application is the OUT below-ground level which is
+                  composed by two contributes:
+                  •    Dynamic OUT below-GND, primarily due to parasitic inductance, secondary by power switch timing
+                       characteristics, with spiky shape.
+
+
+
+
+DS13548 - Rev 1                                                                                                                          page 12/27
+                                                                                                                   STDRIVEG600
+                                                                                      OUT below ground ruggedness and          operation
+
+
+
+                  •    Static below-ground, due to low-side reverse conduction characteristics VREV and shunt voltage drop
+                       VSHUNT.
+
+                                                        Figure 7. Dynamic and static OUT below ground
+
+                                                                    HVbus            VOUT
+
+
+
+                                     BOOT
+                                                                                     H.V.
+                                                   C BOOT
+
+                                                              QH
+                                     HON R ON
+                           HS
+                          Driver     HOFF R OFF
+
+                                               VOUT
+                                     OUT
+                                                                                       0V
+                                               VCC
+                                                     R PVCC                                                                      t
+                                                                   VPAR     ILOAD
+                                     PVCC
+                                                                                                              BELOW GROUND
+                                                   C PVCC                                                     STATIC VOLTAGE
+                                            R ON              QL
+                                     LON
+                           LS                                      VREV
+                          Driver     LOFF R OFF                                              BELOW GROUND
+                                                                                            DYNAMIC VOLTAGE
+                                                                   VPAR
+                                     PGND
+
+                                                                   VSHUNT
+
+
+
+
+5.4.1             Dynamic OUT below-GND spike
+                  The dynamic OUT below-ground spike is caused by parasitic inductance due to dI/dt on low-side power switch
+                  while current start recirculating after high side QH hard turn-off.
+                  Since the dI/dt increases with the value of operating current, the below-GND spike amplitude is generally higher in
+                  overload or short-circuit conditions.
+                  Other effects may contribute to the below-GND amplitude, such as for example the low-side MOSFET forward
+                  recovery or gate ringing in case of GaN FETs with not optimal gate loop.
+                  The duration of the dynamic below-GND is very short, and for GaN devices usually limited to less than 10 ns.
+                  The waveform Figure 8 shows the STDRIVEG600 observed ruggedness in respect to OUT below-ground
+                  dynamic voltage spike obtained with the test setup in Figure 9.
+                  To purposely increase and test very deep OUT below-GND spike, an inductance has been intentionally placed in
+                  series to the low-side drain. The STDRIVEG600 operated even with -200 V and deeper spikes.
+
+
+
+
+DS13548 - Rev 1                                                                                                                page 13/27
+                                                                                                           STDRIVEG600
+                                                                                   OUT below ground ruggedness and   operation
+
+
+
+                  This deep spike is however unrealistic in properly designed applications and the waveform is reported as
+                  ruggedness example. It is always recommended to keep below ground spike small to minimize EMI and maximize
+                  application ruggedness.
+
+                                  Figure 8. Dynamic below-ground OUT voltage waveform with -210V peak
+
+
+
+
+                                                                               CH1: HS VGS 2V/div
+                                                                               CH2: ILOAD    2A/div
+                                                                               CH3: LS VGS   2V/div
+                                                                               CH4: OUT      50V/div
+                                                                                     10 ns/div
+
+                                                            OUT = -210 V
+
+
+
+
+                                             Figure 9. Dynamic below ground OUT voltage test setup
+
+
+                                                            HVbus
+
+                                   BOOT
+                                                  C BOOT
+
+
+                                   HON R ON
+                        HS
+                       Driver      HOFF R OFF
+                                                            QH
+                                                                 VOUT
+                                   OUT
+                                            VCC
+                                                   R PVCC
+                                                                 VPAR      ILOAD
+                                   PVCC
+
+                                                  C PVCC
+                                   LON    R ON
+                        LS
+                       Driver      LOFF R OFF                    VREV
+                                                            QL
+
+
+                                   PGND
+
+
+
+
+DS13548 - Rev 1                                                                                                      page 14/27
+                                                                                                                                                       STDRIVEG600
+                                                                                                                       OUT below ground ruggedness and                           operation
+
+
+
+
+5.4.2             Static OUT below-GND and hard switching topologies
+                  During the below-ground static voltage due to load current recirculation on low side switch QL, OUT negative
+                  voltage level is determined by low-side power switch reverse conduction drop VREV and the shunt resistor voltage
+                  drop VSHUNT (refer to Figure 7).
+                  The voltage on BOOT pin follows OUT voltage with VBO (BOOT-OUT, High-Side driver supply voltage) offset
+                  voltage:
+                  Equation 1
+                                                                                                                                                                                            (1)
+                  BOOT = OUT + VBO
+                  For example, if OUT= -1 V, with a VBO = 6 V (which is a typical gate voltage for many GaN device), BOOT is 5 V.
+                  To achieve the driver propagation performance, BOOT shall be ≥ 5 V (refer to Table 4. Recommended operating
+                  conditions).
+                  GaN devices have several benefits compared to the Si MOSFET, one of them is the absence of body diode
+                  reverse recovery. On the other hand, GaN have worse reverse conduction characteristics.
+                  During current recirculation on low-side while the GaN is off, OUT voltage is typically lower compared to Si
+                  MOSFET counterparts and BOOT could be lower than 5 V during a high-side hard turn-on. In such a case,
+                  high-side turn-on propagation delay could be higher, or, at the highest current levels, turn-on command missed.
+                  The following Figure 10 schematically shows typical voltages present on a GaN based half-bridge without
+                  additional recirculation diodes in parallel to GaN devices.
+
+                                                    Figure 10. Resonant vs. Hard switching on GaN based half-bridge
+
+                                    Resonant (HS soft turn-on)                                                            Hard switching (HS hard turn-on)
+                        ILOAD                                                                                  ILOAD
+                                                                                              0A                                                                                   0A
+
+
+                                                                                BOOT >> 5 V
+
+                                                                                              VBUS + VBO                                                                           VBUS + VBO
+
+                                                                                              VBUS                                                                                 VBUS
+                        BOOT                                                                                  BOOT
+                                                                                                                                                                    BOOT < 5 V
+                        OUT                                                                   5V               OUT                                                                 5V
+                                                                                              0V                                                                                   0V
+                                                                                HS turn-on                                                                          HS turn-on
+
+
+                    HON-HOFF    HS on                                             HS on                    HON-HOFF        HS on                                      HS on
+
+
+
+                                        Dead time                   Dead time                                                      Dead time            Dead time
+                    LON-LOFF                               LS on                                           LON-LOFF                            LS on
+
+
+
+
+                  In resonant topologies, high-side turn-on command is typically performed “soft” while OUT is already at BUS
+                  voltage, so BOOT >> 5 V within recommended conditions.
+
+
+
+
+DS13548 - Rev 1                                                                                                                                                                  page 15/27
+                                                                                                                 STDRIVEG600
+                                                                                              PGND and Kelvin source       connection
+
+
+
+                  In hard switching topologies, if high-side turn-on command is performed “hard”, depending on load current, BOOT
+                  could be lower than 5 V in GaN based half-bridges. Adding a diode in parallel to low-side GaN can limit drop
+                  voltage enabling the use of the driver in those topologies also at high current as shown in Figure 11.
+
+                         Figure 11. Hard switching topologies with optional diode to increase hard switching current
+
+                                                          BOOT
+
+
+
+                                                          HON
+                                         HS
+                                        Driver            HOFF
+                                                                                       QH
+
+                                                          OUT
+                                                                    VCC
+
+                                                          PVCC
+
+                                                                                                       Optional diode
+                                                          LON                                         to support higher
+                                         LS                                                               high side
+                                        Driver            LOFF                                          hard switching
+                                                                                       QL
+                                                                                                           current
+
+                                                          PGND
+
+
+
+
+5.5               PGND and Kelvin source connection
+                  The STDRIVEG600 natively supports source Kelvin connection on both high-side and low-side.
+                  Source Kelvin connection is very beneficial for optimal gate driving, especially for GaN devices.
+                  The dedicated PGND pin of the STDRIVEG600 enables to operate in presence of source bouncing due to the
+                  Kelvin connection.
+                  The presence of the dedicated PGND and PVCC pins also enables the use of shunt resistors for load current
+                  sensing. This feature simplifies application schematic in GaN shunt-based applications without requiring input
+                  isolator or critical input filtering solutions, as suggested by some counterpart devices without dedicated PGND pin.
+                  The driver PVCC can be supplied with a simple RC filter like the one shown in Figure 12.
+                  An example of layout using Source Kelvin connection is shown in Figure 13.
+
+
+
+
+DS13548 - Rev 1                                                                                                             page 16/27
+                                                                                                                                                    STDRIVEG600
+                                                                                                             Typical application diagram and                  layout guidelines
+
+
+
+
+6                 Typical application diagram and layout guidelines
+
+
+
+6.1               Typical application diagram
+
+                                                                         Figure 12. Typical application diagram
+                                                                                                                                                                    HVbus
+
+                                                       VCC                                       VCC
+                                                                                                                                    BOOT
+                    VCC +                                                                                                                                                               C BUS
+                                          C VCC               VCC UVLO                                                                            C BOOT
+
+                                                                                                                  VBO
+                                                                                                                                    HON R ON
+                      FROM
+                                                                                                                 UVLO                                                      QH
+                  CONTROLLER                            LIN                                                             Driver      HOFF R OFF
+                                                                                             Level Shifter
+                                          Optional
+                      FROM
+                  CONTROLLER
+                                                        HIN                     Logic,
+                                                                                                                                    OUT
+                                                                             interlocking,
+                                                                              overtemp
+                                                                                                                                               VCC R
+                                                                                                                                                       PVCC
+                                          Optional
+                                                                                                                                    PVCC
+                                           Vcc
+                                                                                                                                                  C PVCC
+                   FROM/TO                      ROD
+                  CONTROLLER                                                                                                        LON    R ON
+                                                      SD/OD                                                                                                                 QL
+                                                                                             Level Shifter              Driver      LOFF R OFF
+                               Optional
+
+
+
+
+                                                      SGND                                                                          PGND
+
+
+                                                                                                                                                               Rshunt
+                                                                                                                                                                Optional
+
+
+
+
+6.2               Layout guidelines and considerations
+                  In order to optimize the PCB layout, the following considerations should be taken into account:
+                  •     The power transistors must be placed as close as possible to the gate driver, so to minimize the gate
+                        loop area and inductance that might bring about noise, ringing and, in the worst cases, induced turn-on.
+                        Gate loop inductance is crucial especially in GaN applications, where the VGSth is typically lower than other
+                        technologies. To further minimize gate loop inductance, it is recommended to use an inner plane layer to
+                        route the gate current return path (high-side source to the OUT pin and low-side source to the PGND pin)
+                        flowing just underneath gate resistors. Adequate vias to connect to the plane shall be placed near driver and
+                        power switch source pins.
+                  •     If the power transistor provides Kelvin source pin, it shall be used for gate driving while using the standard
+                        source pin(s) only for load current. The standard source pin(s) and the Kelvin source pin shall not be shorted
+                        together on PCB.
+                  •     If the power transistor does not provide Kelvin source pin, the net connecting the driver (PGND and OUT
+                        pin) to the power switch source pin shall use a dedicated trace/plane. The trace/plane shall start just on
+                        power switch source pin to minimize path sharing between gate current and load current.
+                  •     SMT ceramic capacitors (low-ESR and low-ESL) must be placed close to each supply rail pins. A typical 100
+                        nF capacitor must be placed between VDD and SGND, between PVCC and PGND and between BOOT and
+                        OUT, as close as possible to device pins, to filter high-frequency noise and spikes. Small case size capacitor
+                        of 0603 or even lower size are recommended. In case of high gate charge power transistor, in order to
+                        provide local storage for pulsed current gate current, a second capacitor should also be placed close to the
+                        supply pins.
+                  •     As a good practice it is suggested to foresee filtering capacitors close to logic inputs of the device (HIN, LIN,
+                        SD/OD), in particular for fast switching or noisy applications.
+
+
+
+
+DS13548 - Rev 1                                                                                                                                                            page 17/27
+                                                                                                                                       STDRIVEG600
+                                                                                                                                         Layout example
+
+
+
+
+6.3               Layout example
+                  Figure 13 shows an example of STDRIVEG600 half-bridge PCB in a 2-layer layout, corresponding to Figure 12
+                  schematic. The main signals are highlighted by different colors. It is recommended to follow this example for
+                  proper positioning and connection of filtering capacitors, gate resistor and minimizing gate loop inductance.
+                  Additional examples are provided with the evaluation boards for Powerflat 5x6 GaN in a 4-layer PCB or with
+                  DPAK with 2-layer PCB.
+
+                                                                                             Figure 13. Two-layer layout example
+
+
+                                   TOP                                                                                        BOTTOM
+                                                                                                         CBUS
+
+
+                                                                                                                     HVBUS
+
+                                                                                                          QH
+
+                                                                            CBOOT
+                                     ROD           CLIN
+                                                             LIN              BOOT
+                                                   COD      SD/OD              HON   RON
+                                                                                             HSGATE
+                                                   CHIN      HIN              HOFF   ROFF
+                                                            VCC                OUT          HSSOURCE_K               OUT
+                                           RPVCC     CVCC   PVCC
+
+                                                                               LON   RON
+                                                            SGND              LOFF   ROFF    LSGATE
+
+                                                                              PGND
+                                      SGND                                                  LSSOURCE_K
+                                                                    CPVCC                                       QL
+
+                                                                                            LSSOURCE
+
+
+                                                                                             RSHUNT
+
+
+
+
+                                                                                                                     GNDBUS
+
+
+
+
+DS13548 - Rev 1                                                                                                                               page 18/27
+                                                                                                                                                                              STDRIVEG600
+                                                                                                                        Testing and characterization                                      information
+
+
+
+
+7                 Testing and characterization information
+
+                                                               Figure 14. Timing definition
+
+
+                                            LIN   50%                                                           50%                                           50%
+
+
+
+
+                                            HIN                 50%                                50%
+
+
+
+
+                                                                                                                                          tr                                 tf
+                                                                                                                                               90%                     90%
+
+
+                                LON=LOFF                                                                                       10%                                                10%
+
+                                                                                                                             t on                                   t off
+
+
+                                                                                  tr                              tf
+                                                                                       90%                90%
+
+                               HON=HOFF                                     10%                                        10%
+
+                                                                        t on                         t off
+
+
+
+
+                                      SD/OD                                            50%                                          50%
+
+
+
+
+                               LON=LOFF                                                            90%
+                                                                                                                                                              10%
+                               HON=HOFF
+                                                                                         t SDoff                                                     t SDon
+
+
+
+
+                                                    Figure 15. CMTI characterization test setup
+
+                                        VCC                           VCC
+                                                                                                                                                 BOOT
+                  VCC +
+                              C VCC                                                                                                                     C BOOT                    VBO +
+
+                                                                                                                                                 HON
+                                            LIN                                Level Shifter             Driver
+                                                                                                                                                 HOFF
+                        VCC                                                                                                                                                              NODE
+                                                                                                                                                                                        MONITOR
+                        +                                                                                                                        OUT
+                                            HIN            Logic,
+                   S1
+                        -                               interlocking,
+                                                         overtemp                                                                                                      VCC
+                                      VCC                                                                                                        PVCC
+                                                                                                                                                        C PVCC                                   G1
+                                                                                                                                                 LON                                            dV/dt
+
+                                       SD/OD                                   Level Shifter             Driver
+                                                                                                                                                     LOFF
+
+
+                                       SGND
+                                                                                                                                                 PGND
+
+
+
+
+DS13548 - Rev 1                                                                                                                                                                             page 19/27
+                                                                                                            STDRIVEG600
+                                                                                                            Package information
+
+
+
+
+8                 Package information
+
+                  In order to meet environmental requirements, ST offers these devices in different grades of ECOPACK packages,
+                  depending on their level of environmental compliance. ECOPACK specifications, grade definitions and product
+                  status are available at: www.st.com. ECOPACK is an ST trademark.
+
+
+8.1               SO-16 package information
+
+                                                       Figure 16. SO-16 mechanical data
+
+
+
+
+DS13548 - Rev 1                                                                                                        page 20/27
+                                                                                      STDRIVEG600
+                                                                                 SO-16 package information
+
+
+
+                                  Table 7. SO-16 package dimensions
+
+                                                                 mm
+                  Dim.
+                                    Min.                    Typ.                        Max.
+
+                   A                 -                       -                          1.75
+                  A1                0.10                     -                          0.25
+                  A2                1.25                     -                            -
+                   b                0.31                     -                          0.51
+                   c                0.17                     -                          0.25
+                   D                9.80                    9.90                        10.00
+                   E                5.80                    6.00                        6.20
+                  E1                3.80                    3.90                        4.00
+                   e                 -                      1.27                          -
+                   h                0.25                     -                          0.50
+                   L                0.40                     -                          1.27
+                   k                 0°                      -                           8°
+                  ccc                -                       -                          0.10
+
+
+                                Figure 17. SO-16 suggested land pattern
+
+
+
+
+                         1.27
+                                                                          0.55
+
+
+
+
+                                               4.1
+
+                                                6.6
+
+
+
+
+DS13548 - Rev 1                                                                                  page 21/27
+                                                                          STDRIVEG600
+                                                                          Ordering information
+
+
+
+
+9                 Ordering information
+
+                                            Table 8. Order codes
+
+                         Order Code      Package               Marking     Packaging
+
+                        STDRIVEG600       SO-16             STDRIVEG600       Tube
+                       STDRIVEG600TR      SO-16             STDRIVEG600   Tape and reel
+
+
+
+
+DS13548 - Rev 1                                                                      page 22/27
+                                                                                STDRIVEG600
+
+
+
+Revision history
+
+                                 Table 9. Document revision history
+
+                      Date                   Version         Changes
+
+                   21-Jun-2021                 1             Initial release.
+
+
+
+
+DS13548 - Rev 1                                                                       page 23/27
+                                                                                                                                            STDRIVEG600
+                                                                                                                                                           Contents
+
+
+
+
+Contents
+1       Block diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .2
+2       Pin description and connection diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+3       Electrical data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .4
+        3.1        Absolute maximum ratings. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+        3.2        Thermal data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+        3.3        Recommended operating conditions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+4       Electrical characteristics. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+        4.1        Electrical characteristics. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+5       Functional description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+        5.1        Logic inputs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+        5.2        Supply rails, UVLO protections . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+                   5.2.1         VCC UVLO protection . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+                   5.2.2         VBO UVLO protection . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+        5.3        Thermal shutdown. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+        5.4        OUT below ground ruggedness and operation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+                   5.4.1         Dynamic OUT below-GND spike . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+                   5.4.2         Static OUT below-GND and hard switching topologies . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+        5.5        PGND and Kelvin source connection . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+6       Typical application diagram and layout guidelines. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .17
+        6.1        Typical application diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+        6.2        Layout guidelines and considerations. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+        6.3        Layout example . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+7       Testing and characterization information . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .19
+8       Package information. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .20
+        8.1        SO-16 package information . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+9       Ordering information . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .22
+Revision history . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .23
+
+
+
+
+DS13548 - Rev 1                                                                                                                                            page 24/27
+                                                                                                                                              STDRIVEG600
+                                                                                                                                                        List of figures
+
+
+
+
+List of figures
+Figure 1.         STDRIVEG600 block diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+Figure 2.         Pin connection SO-16 (top view) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+Figure 3.         VCC UVLO and LON, LOFF. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+Figure 4.         VCC UVLO and HON, HOFF . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+Figure 5.         VBO UVLO . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+Figure 6.         Thermal Shutdown timing waveform . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+Figure 7.         Dynamic and static OUT below ground . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+Figure 8.         Dynamic below-ground OUT voltage waveform with -210V peak . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+Figure 9.         Dynamic below ground OUT voltage test setup . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+Figure 10.        Resonant vs. Hard switching on GaN based half-bridge . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+Figure 11.        Hard switching topologies with optional diode to increase hard switching current. . . . . . . . . . . . . . . . . . . . . . 16
+Figure 12.        Typical application diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+Figure 13.        Two-layer layout example. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+Figure 14.        Timing definition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+Figure 15.        CMTI characterization test setup. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+Figure 16.        SO-16 mechanical data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+Figure 17.        SO-16 suggested land pattern . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+
+
+
+
+DS13548 - Rev 1                                                                                                                                               page 25/27
+                                                                                                                                             STDRIVEG600
+                                                                                                                                                        List of tables
+
+
+
+
+List of tables
+Table 1.     Pin description. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+Table 2.     Absolute maximum ratings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+Table 3.     Thermal data. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+Table 4.     Recommended operating conditions. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+Table 5.     Electrical characteristics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Table 6.     Truth table (applicable when the device is not in UVLO) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+Table 7.     SO-16 package dimensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+Table 8.     Order codes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+Table 9.     Document revision history . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+
+
+
+
+DS13548 - Rev 1                                                                                                                                             page 26/27
+                                                                                                                                       STDRIVEG600
+
+
+
+
+                                                     IMPORTANT NOTICE – PLEASE READ CAREFULLY
+STMicroelectronics NV and its subsidiaries (“ST”) reserve the right to make changes, corrections, enhancements, modifications, and improvements to ST
+products and/or to this document at any time without notice. Purchasers should obtain the latest relevant information on ST products before placing orders. ST
+products are sold pursuant to ST’s terms and conditions of sale in place at the time of order acknowledgement.
+Purchasers are solely responsible for the choice, selection, and use of ST products and ST assumes no liability for application assistance or the design of
+Purchasers’ products.
+No license, express or implied, to any intellectual property right is granted by ST herein.
+Resale of ST products with provisions different from the information set forth herein shall void any warranty granted by ST for such product.
+ST and the ST logo are trademarks of ST. For additional information about ST trademarks, please refer to www.st.com/trademarks. All other product or service
+names are the property of their respective owners.
+Information in this document supersedes and replaces information previously supplied in any prior versions of this document.
+                                                         © 2021 STMicroelectronics – All rights reserved
+
+
+
+
+DS13548 - Rev 1                                                                                                                                      page 27/27
+

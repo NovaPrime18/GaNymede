@@ -178,6 +178,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -189,6 +190,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -200,6 +202,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -496,6 +499,7 @@
       "pin_to_pin": "warning",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
@@ -547,7 +551,7 @@
       "+3V3": "rgb(134, 40, 255)",
       "+5V": "rgb(255, 100, 115)"
     },
-    "netclass_assignments": null,
+    "netclass_assignments": {},
     "netclass_patterns": []
   },
   "pcbnew": {
@@ -691,7 +695,7 @@
         "uuid": "df60d2e2-85a8-457c-a9af-ad56e3db369c"
       }
     ],
-    "used_designators": "L2-3,FB2-3,TP1-4,JP1,R1-3,R10-22,R35-59,R67,R72,R74-79,R86,R92-95,R97-102,R105-108,R201-203,H1-7,J1-7,J12,SW1-2,Q1-6,F1-3,U1-21,D1-2,D4,D6-8,D11,D13-14,D17-18,D20-33,C1-24,C26-39,C47-77,C86-88,C90-93,C100-102,C110-113,C115-119,C122-130,C134-148,C201-203,#PWR1-131,#PWR136-154,#PWR157,#PWR159-161,#PWR165-167,#PWR182-185,#PWR187,#PWR210,#PWR236-239,#PWR244,#PWR246-270,#PWR273-309,#PWR401-403,Y1",
+    "used_designators": "#PWR1-131,#PWR136-154,#PWR157,#PWR159-161,#PWR165-167,#PWR182-185,#PWR187,#PWR210,#PWR236-239,#PWR244,#PWR246-270,#PWR273-309,#PWR401-403,C1-24,C26-39,C47-77,C86-88,C90-93,C100-102,C110-113,C115-119,C122-130,C134-148,C201-203,D1-2,D4,D6-8,D11,D13-14,D17-18,D20-33,F1-3,FB2-3,H1-7,J1-7,J12,JP1,L2-3,Q1-6,R1-3,R10-22,R35-59,R67,R72,R74-79,R86,R92-95,R97-102,R105-108,R201-203,SW1-2,TP1-4,U1-21,Y1",
     "variants": []
   },
   "sheets": [

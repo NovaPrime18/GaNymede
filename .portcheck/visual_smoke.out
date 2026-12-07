@@ -1,0 +1,48 @@
+17:47:47: Debug: Adding duplicate image handler for 'PNG file'
+17:47:47: Debug: Adding duplicate image handler for 'JPEG file'
+17:47:47: Debug: Adding duplicate image handler for 'TIFF file'
+17:47:47: Debug: Adding duplicate image handler for 'GIF file'
+17:47:47: Debug: Adding duplicate image handler for 'PNM file'
+17:47:47: Debug: Adding duplicate image handler for 'PCX file'
+17:47:47: Debug: Adding duplicate image handler for 'IFF file'
+17:47:47: Debug: Adding duplicate image handler for 'Windows icon file'
+17:47:47: Debug: Adding duplicate image handler for 'Windows cursor file'
+17:47:47: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+17:47:47: Debug: Adding duplicate image handler for 'TGA file'
+17:47:47: Debug: Adding duplicate image handler for 'XPM file'
+Traceback (most recent call last):
+  File "/usr/lib64/python3.14/pathlib/__init__.py", line 1011, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/tj/PCBHeatmap/runs/20261122-174748-971074'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib64/python3.14/pathlib/__init__.py", line 1011, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/tj/PCBHeatmap/runs'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/tj/GitHub/GaNymede/.portcheck/pcb-heatmap/pcb_heatmap/visual_smoke.py", line 227, in <module>
+    main()
+    ~~~~^^
+  File "/home/tj/GitHub/GaNymede/.portcheck/pcb-heatmap/pcb_heatmap/visual_smoke.py", line 56, in main
+    f.analyze()
+    ~~~~~~~~~^^
+  File "/home/tj/GitHub/GaNymede/.portcheck/pcb-heatmap/pcb_heatmap/visual_gui.py", line 848, in analyze
+    self.result_dir.mkdir(parents=True, exist_ok=False)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/pathlib/__init__.py", line 1015, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/pathlib/__init__.py", line 1015, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.14/pathlib/__init__.py", line 1011, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+OSError: [Errno 30] Read-only file system: '/home/tj/PCBHeatmap'
